@@ -1,137 +1,1390 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Faanzy – Portofolio</title>
-  <link rel="stylesheet" href="style.css" />
-  <!-- IKON UNIVERSAL -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>⚡</text></svg>" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf7ef">
+<title>Sketch AI — Hand Drawn Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Patrick+Hand&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf7ef;--ink:#26221c;--ink-soft:#6b6156;--ink-faint:#a99e90;
+  --line:#2b2620;--accent:#7c6cff;--accent-2:#ff9d5c;--mint:#8ed7bd;
+  --glass:rgba(255,255,255,.62);--glass-2:rgba(255,255,255,.42);
+  --shadow-soft:0 14px 34px -14px rgba(38,34,28,.28),0 3px 10px rgba(38,34,28,.06);
+  --shadow-tiny:0 2px 6px rgba(38,34,28,.08);
+  --sketch:255px 15px 225px 15px/15px 225px 15px 255px;
+  --sketch-2:15px 225px 15px 255px/255px 15px 225px 15px;
+  --sketch-3:125px 10px 20px 185px/25px 205px 205px 25px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font-hand:'Kalam',cursive;--font-body:'Patrick Hand','Kalam',cursive;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:var(--font-body);color:var(--ink);font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow:hidden;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(at 12% 8%,rgba(255,157,92,.20),transparent 55%),
+    radial-gradient(at 88% 2%,rgba(124,108,255,.18),transparent 52%),
+    radial-gradient(at 50% 102%,rgba(142,215,189,.18),transparent 58%);
+  background-attachment:fixed;
+}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(43,38,32,.18);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(43,38,32,.32);background-clip:padding-box}
+
+.app{display:grid;grid-template-columns:320px 1fr;height:100dvh;width:100%;overflow:hidden}
+.sidebar{
+  position:relative;display:flex;flex-direction:column;gap:14px;
+  padding:22px 18px calc(18px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28));
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  border-right:2.5px solid rgba(43,38,32,.85);overflow-y:auto;z-index:40;
+  transition:transform .45s var(--ease);
+}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 4px 2px}
+.brand-mark{
+  width:52px;height:52px;flex:none;display:grid;place-items:center;background:var(--glass);
+  border:2.5px solid var(--line);border-radius:var(--sketch-3);box-shadow:var(--shadow-tiny);
+  transition:transform .5s var(--ease);
+}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.05)}
+.brand-mark svg{width:28px;height:28px}
+.brand-text h1{font-family:var(--font-hand);font-size:22px;font-weight:700;margin:0;letter-spacing:.3px;line-height:1.1}
+.brand-text p{margin:2px 0 0;font-size:13px;color:var(--ink-soft);letter-spacing:.4px}
+
+.new-chat{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:13px 16px;
+  font-family:var(--font-hand);font-size:17px;font-weight:700;color:var(--ink);
+  background:linear-gradient(135deg,#fff5e8,#ffe9d3);border:2.5px solid var(--line);
+  border-radius:var(--sketch);box-shadow:var(--shadow-tiny);cursor:pointer;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.new-chat:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 8px 18px -8px rgba(38,34,28,.35)}
+.new-chat:active{transform:scale(.97)}
+.new-chat.small{padding:8px 12px;font-size:14px}
+
+.panel{
+  background:var(--glass-2);border:2.5px solid var(--line);border-radius:var(--sketch-2);
+  padding:14px;box-shadow:var(--shadow-tiny);
+}
+.panel h2{
+  font-family:var(--font-hand);font-size:15px;font-weight:700;margin:0 0 9px;
+  letter-spacing:.5px;display:flex;align-items:center;gap:7px;color:var(--ink);
+}
+.panel h2 svg{width:16px;height:16px;opacity:.75}
+
+select,textarea,input[type="text"],input[type="password"]{
+  width:100%;font-family:var(--font-body);font-size:15px;color:var(--ink);
+  background:rgba(255,255,255,.72);border:2px solid rgba(43,38,32,.75);
+  border-radius:14px;padding:10px 12px;outline:none;
+  transition:border-color .25s,box-shadow .25s,background .25s;
+}
+select{
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2326221c' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;cursor:pointer;
+}
+select:focus,textarea:focus,input:focus{
+  border-color:var(--accent);box-shadow:0 0 0 4px rgba(124,108,255,.16);background:rgba(255,255,255,.92);
+}
+textarea{resize:none;line-height:1.45}
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-family:var(--font-hand);font-size:13px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;letter-spacing:.4px}
+.range-row{display:flex;align-items:center;gap:10px}
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));outline:none;cursor:pointer;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;
+  border:2.5px solid var(--line);box-shadow:var(--shadow-tiny);transition:transform .2s var(--ease);
+}
+input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+.range-value{
+  font-family:var(--font-mono);font-size:12px;min-width:34px;text-align:center;
+  background:rgba(255,255,255,.8);border:1.5px solid rgba(43,38,32,.4);border-radius:8px;padding:2px 4px;
+}
+.sidebar-footer{margin-top:auto;font-size:12.5px;color:var(--ink-faint);text-align:center;letter-spacing:.4px;padding-top:8px}
+.sidebar-footer span{color:var(--accent);font-weight:700}
+.help-text{font-size:12.5px;color:var(--ink-soft);line-height:1.45;margin-top:6px}
+
+.main{position:relative;display:flex;flex-direction:column;height:100dvh;min-width:0;overflow:hidden}
+
+.topbar{
+  display:flex;align-items:center;gap:12px;padding:14px 20px;
+  padding-top:calc(14px + env(safe-area-inset-top));
+  background:linear-gradient(180deg,rgba(251,247,239,.92),rgba(251,247,239,.55));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:2.5px solid rgba(43,38,32,.12);z-index:20;flex:none;
+}
+.menu-btn{
+  display:none;width:42px;height:42px;flex:none;place-items:center;background:var(--glass);
+  border:2.5px solid var(--line);border-radius:14px;cursor:pointer;box-shadow:var(--shadow-tiny);
+  transition:transform .25s var(--ease);
+}
+.menu-btn:active{transform:scale(.92)}
+.menu-btn svg{width:20px;height:20px}
+.model-badge{
+  display:flex;align-items:center;gap:9px;padding:7px 15px;background:var(--glass);
+  border:2.5px solid var(--line);border-radius:var(--sketch);box-shadow:var(--shadow-tiny);
+  font-family:var(--font-hand);font-size:15px;font-weight:700;max-width:min(60vw,340px);
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+.model-badge .dot{
+  width:9px;height:9px;border-radius:50%;flex:none;background:var(--mint);
+  box-shadow:0 0 0 3px rgba(142,215,189,.28);animation:pulse 2.4s ease-in-out infinite;
+}
+.model-badge .dot.err{background:#ff6b6b;box-shadow:0 0 0 3px rgba(255,107,107,.28);animation:none}
+.model-badge .dot.warn{background:#ffb84d;box-shadow:0 0 0 3px rgba(255,184,77,.28);animation:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(142,215,189,.28)}50%{box-shadow:0 0 0 7px rgba(142,215,189,.06)}}
+.topbar-spacer{flex:1}
+.icon-btn{
+  width:42px;height:42px;flex:none;display:grid;place-items:center;background:var(--glass);
+  border:2.5px solid var(--line);border-radius:14px;cursor:pointer;box-shadow:var(--shadow-tiny);
+  transition:transform .25s var(--ease),background .25s;
+}
+.icon-btn:hover{background:#fff;transform:translateY(-1px)}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn svg{width:19px;height:19px}
+
+.messages{
+  flex:1;overflow-y:auto;overflow-x:hidden;padding:26px 20px 8px;
+  scroll-behavior:smooth;display:flex;flex-direction:column;gap:18px;
+}
+.empty{margin:auto;text-align:center;max-width:620px;padding:20px;animation:fadeUp .7s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.empty-doodle{
+  width:130px;height:130px;margin:0 auto 18px;display:grid;place-items:center;background:var(--glass);
+  border:3px solid var(--line);border-radius:var(--sketch-3);box-shadow:var(--shadow-soft);
+  animation:floaty 5s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.empty-doodle svg{width:74px;height:74px}
+.empty h2{font-family:var(--font-hand);font-size:clamp(26px,5vw,36px);margin:0 0 10px;letter-spacing:.5px;line-height:1.15}
+.empty h2 em{font-style:normal;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.empty p{margin:0 0 22px;color:var(--ink-soft);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{
+  font-family:var(--font-body);font-size:14.5px;color:var(--ink);padding:9px 16px;
+  background:rgba(255,255,255,.7);border:2px solid rgba(43,38,32,.7);border-radius:var(--sketch);
+  cursor:pointer;box-shadow:var(--shadow-tiny);
+  transition:transform .28s var(--ease),background .28s,box-shadow .28s;white-space:nowrap;
+}
+.chip:hover{background:#fff;transform:translateY(-3px) rotate(-1.2deg);box-shadow:0 10px 20px -10px rgba(38,34,28,.4)}
+.chip:active{transform:scale(.95)}
+
+.row{display:flex;gap:12px;max-width:88%;animation:msgIn .5s var(--ease) both}
+@keyframes msgIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.row.user{margin-left:auto;flex-direction:row-reverse}
+.row.ai{margin-right:auto}
+.avatar{
+  width:40px;height:40px;flex:none;display:grid;place-items:center;font-family:var(--font-hand);
+  font-weight:700;font-size:16px;border:2.5px solid var(--line);border-radius:var(--sketch-3);
+  box-shadow:var(--shadow-tiny);user-select:none;
+}
+.row.ai .avatar{background:linear-gradient(135deg,#fff3e2,#ffe2c6);color:var(--ink)}
+.row.user .avatar{background:linear-gradient(135deg,#e7e3ff,#d6cfff);color:var(--ink)}
+.avatar svg{width:22px;height:22px}
+
+.bubble{
+  position:relative;padding:13px 17px;border:2.5px solid var(--line);border-radius:var(--sketch);
+  box-shadow:var(--shadow-tiny);font-size:16.5px;line-height:1.6;word-break:break-word;
+  overflow-wrap:anywhere;transition:box-shadow .3s var(--ease),transform .3s var(--ease);
+}
+.row.ai .bubble{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:var(--sketch-2)}
+.row.user .bubble{background:linear-gradient(135deg,#efeaff,#e3dcff);border-radius:var(--sketch)}
+.bubble:hover{box-shadow:var(--shadow-soft)}
+.bubble p{margin:0 0 10px}
+.bubble p:last-child{margin-bottom:0}
+.bubble h1,.bubble h2,.bubble h3{font-family:var(--font-hand);margin:14px 0 8px;line-height:1.25}
+.bubble h1{font-size:22px}.bubble h2{font-size:20px}.bubble h3{font-size:18px}
+.bubble ul,.bubble ol{margin:8px 0;padding-left:22px}
+.bubble li{margin:4px 0}
+.bubble a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.bubble code{font-family:var(--font-mono);font-size:13.5px;background:rgba(43,38,32,.08);padding:2px 6px;border-radius:6px}
+.bubble hr{border:none;border-top:2px dashed rgba(43,38,32,.25);margin:14px 0}
+
+.code-block{margin:12px 0;border:2.5px solid var(--line);border-radius:16px;overflow:hidden;background:#231f1a;box-shadow:var(--shadow-tiny)}
+.code-head{
+  display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:#2f2a23;
+  border-bottom:2px solid rgba(0,0,0,.35);font-family:var(--font-mono);font-size:11.5px;
+  color:#c9bfae;letter-spacing:.6px;text-transform:uppercase;
+}
+.code-head button{
+  font-family:var(--font-hand);font-size:12.5px;color:#231f1a;background:#ffd9a8;border:1.5px solid #000;
+  border-radius:8px;padding:2px 10px;cursor:pointer;transition:transform .2s var(--ease);
+}
+.code-head button:active{transform:scale(.92)}
+.code-block pre{margin:0;padding:14px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#f0e8dc}
+
+.typing{display:inline-flex;gap:6px;align-items:center;padding:4px 2px}
+.typing i{width:9px;height:9px;border-radius:50%;background:var(--ink-soft);display:block;animation:bounce 1.3s infinite var(--ease)}
+.typing i:nth-child(2){animation-delay:.16s}
+.typing i:nth-child(3){animation-delay:.32s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-8px);opacity:1}}
+
+.msg-actions{display:flex;gap:6px;margin-top:8px;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
+.row:hover .msg-actions,.row:focus-within .msg-actions{opacity:1;transform:none}
+.msg-actions button{
+  font-family:var(--font-hand);font-size:12.5px;color:var(--ink-soft);background:rgba(255,255,255,.75);
+  border:1.5px solid rgba(43,38,32,.45);border-radius:9px;padding:3px 9px;cursor:pointer;
+  transition:background .2s,color .2s,transform .2s var(--ease);
+}
+.msg-actions button:hover{background:#fff;color:var(--ink);transform:translateY(-1px)}
+.msg-actions button:active{transform:scale(.94)}
+
+.composer-wrap{
+  flex:none;padding:12px 20px calc(18px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,rgba(251,247,239,.96),rgba(251,247,239,.4));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.composer{
+  display:flex;align-items:flex-end;gap:10px;padding:9px 10px 9px 18px;
+  background:rgba(255,255,255,.78);border:2.5px solid var(--line);border-radius:32px;
+  box-shadow:var(--shadow-soft);transition:border-color .3s,box-shadow .3s,transform .3s var(--ease);
+}
+.composer:focus-within{
+  border-color:var(--accent);
+  box-shadow:0 14px 34px -14px rgba(124,108,255,.5),0 0 0 5px rgba(124,108,255,.12);
+  transform:translateY(-1px);
+}
+#input{
+  flex:1;border:none;background:transparent;resize:none;font-family:var(--font-body);
+  font-size:16.5px;line-height:1.5;color:var(--ink);padding:8px 0;max-height:180px;outline:none;
+}
+#input::placeholder{color:var(--ink-faint)}
+.send-btn{
+  width:46px;height:46px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent),#a58bff);border:2.5px solid var(--line);
+  border-radius:50%;cursor:pointer;box-shadow:var(--shadow-tiny);
+  transition:transform .28s var(--ease),filter .28s;
+}
+.send-btn:hover{transform:translateY(-2px) scale(1.05);filter:brightness(1.06)}
+.send-btn:active{transform:scale(.9)}
+.send-btn:disabled{opacity:.42;cursor:not-allowed;transform:none;filter:grayscale(.5)}
+.send-btn svg{width:20px;height:20px;color:#fff}
+.send-btn.stop{background:linear-gradient(135deg,#ff8f6b,#ff6b6b)}
+.hint{text-align:center;font-size:12.5px;color:var(--ink-faint);margin-top:9px;letter-spacing:.3px}
+
+.overlay{
+  position:fixed;inset:0;background:rgba(38,34,28,.35);backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s var(--ease);z-index:35;
+}
+.overlay.show{opacity:1;pointer-events:auto}
+
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,24px);padding:11px 22px;
+  font-family:var(--font-hand);font-size:15px;color:var(--ink);background:rgba(255,255,255,.94);
+  border:2.5px solid var(--line);border-radius:var(--sketch);box-shadow:var(--shadow-soft);
+  opacity:0;pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease);
+  z-index:100;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.diag-log{
+  font-family:var(--font-mono);font-size:11px;line-height:1.55;color:var(--ink);
+  background:rgba(255,255,255,.75);border:1.5px solid rgba(43,38,32,.35);border-radius:10px;
+  padding:9px 10px;margin-top:10px;white-space:pre-wrap;word-break:break-all;
+  max-height:280px;overflow-y:auto;display:none;
+}
+.diag-log.show{display:block}
+.diag-log .ok{color:#2c8a5f;font-weight:600}
+.diag-log .err{color:#c0392b;font-weight:600}
+.diag-log .info{color:#6b6156;font-weight:600;display:block;margin-top:6px}
+.diag-log .warn{color:#b7791f;font-weight:600}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;width:min(86vw,340px);
+    transform:translateX(-105%);border-right:2.5px solid var(--line);
+    box-shadow:0 0 50px rgba(38,34,28,.3);
+  }
+  .sidebar.open{transform:translateX(0)}
+  .menu-btn{display:grid}
+  .messages{padding:18px 14px 6px}
+  .composer-wrap{padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
+  .row{max-width:95%}
+  .bubble{font-size:16px}
+  .empty-doodle{width:104px;height:104px}
+  .empty-doodle svg{width:58px;height:58px}
+}
+@media (max-width:420px){
+  .avatar{width:34px;height:34px;font-size:14px}
+  .avatar svg{width:18px;height:18px}
+  .bubble{padding:11px 14px;font-size:15.5px}
+  .chip{font-size:13.5px;padding:8px 13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+</style>
 </head>
 <body>
-  <header>
-    <nav>
-      <h1 class="logo">Faanzy</h1>
-      <ul class="nav-links">
-        <li><a href="#about">Tentang</a></li>
-        <li><a href="#skills">Skill</a></li>
-        <li><a href="#projects">Projek</a></li>
-        <li><a href="#contact">Kontak</a></li>
-      </ul>
-    </nav>
-  </header>
 
-  <main>
-    <!-- HERO -->
-    <section id="hero">
-      <div class="hero-text">
-        <h2>Hi, Saya Fajar Andriansyah</h2>
-        <p>Developer Bot & AI | 15 thn | Indonesia</p>
-        <div class="hero-btn">
-          <a href="#contact" class="btn primary">Hubungi Saya</a>
-          <button id="aiBtn" class="btn secondary">Tanya AI</button>
-        </div>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#26221c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9L12 3z"/>
+          <path d="M18.5 15.5l.8 2.1 2.2.8-2.2.8-.8 2.1-.8-2.1-2.2-.8 2.2-.8.8-2.1z"/>
+        </svg>
       </div>
-    </section>
-
-    <!-- TENTANG -->
-    <section id="about">
-      <h2>Tentang Saya</h2>
-      <p>
-        Saya Faanzy, masih duduk di bangku SMP tetapi sudah menjelajahi dunia
-        pemrograman JavaScript. Fokus utama membangun bot WhatsApp & Telegram
-        serta eksperimen dengan AI.
-      </p>
-    </section>
-
-    <!-- SKILL -->
-    <section id="skills">
-      <h2>Keahlian</h2>
-      <div class="skill-grid">
-        <div class="skill-card">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M3 3h18v18H3V3m4.5 15.5h9v-2h-9v2m-2-4h13v-2H5.5v2m0-4h13v-2H5.5v2z"/></svg>
-          <span>JavaScript</span>
-        </div>
-        <div class="skill-card">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5-10-5-10 5z"/></svg>
-          <span>HTML/CSS</span>
-        </div>
-        <div class="skill-card">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M21 16.5c0 .83-.67 1.5-1.5 1.5h-15c-.83 0-1.5-.67-1.5-1.5v-12C3 3.67 3.67 3 4.5 3h15c.83 0 1.5.67 1.5 1.5v12M12 6L7 9l5 3 5-3-5-3z"/></svg>
-          <span>Bot WhatsApp</span>
-        </div>
-        <div class="skill-card">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-          <span>Bot Telegram</span>
-        </div>
-        <div class="skill-card">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          <span>Integrasi AI</span>
-        </div>
+      <div class="brand-text">
+        <h1>Sketch AI</h1>
+        <p>hand-drawn assistant</p>
       </div>
-    </section>
-
-    <!-- PROJEK -->
-    <section id="projects">
-      <h2>Projek Unggulan</h2>
-      <div class="projek-list">
-        <div class="projek-card">
-          <h3>Bot WA Ringkas</h3>
-          <p>Bot WhatsApp sederhana untuk pengingat jadwal pelajaran.</p>
-        </div>
-        <div class="projek-card">
-          <h3>Telegram AI Chat</h3>
-          <p>Bot Telegram yang bisa diajak ngobrol dengan OpenAI.</p>
-        </div>
-        <div class="projek-card">
-          <h3>Portofolio Interaktif</h3>
-          <p>Website ini sendiri – full vanilla JS & terintegrasi AI.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- KONTAK -->
-    <section id="contact">
-      <h2>Kontak & Pesan</h2>
-      <form id="contactForm" autocomplete="off">
-        <input type="text" name="nama" placeholder="Nama Kamu" required />
-        <input type="email" name="email" placeholder="Email Aktif" required />
-        <textarea name="pesan" placeholder="Tulis pesan..." required></textarea>
-        <button type="submit">Kirim & Telegram-in Saya</button>
-      </form>
-
-      <div class="social">
-        <a href="https://wa.me/6285800233139" target="_blank" aria-label="WhatsApp">
-          <svg class="ic24" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.198-1.738-1.017-2.01-1.135-.27-.117-.468-.117-.663.078-.15.15-.563.55-.563.55s-.704.54-.86.675c-.297.234-.02.66.223.903.243.24 1.06 1.06 1.06 1.06s.645.66.86.96c.215.3 0 .72-.42.96-.42.24-2.01 1.02-2.01 1.02s-1.304.66-1.74.78c-.435.12-.75.06-1.02-.45-.27-.51-1.035-1.965-1.035-1.965s-.645-1.26-.645-1.86c0-.6.33-1.02.75-1.26.42-.24 1.005-.36 1.005-.36s.51-.03.75.21c.24.24.78.66.78.66l.24-.18c.24-.18.33-.51.12-.75-.21-.24-.78-.66-.78-.66s-.48-.42-.87-.54c-.39-.12-.87-.03-1.29.18-.42.21-1.74 1.02-1.74 1.02s-1.305.78-1.74 1.74c-.435.96-.27 1.83.15 2.37.42.54 1.74 2.22 1.74 2.22s1.095 1.44 2.37 1.92c1.275.48 2.67.36 3.72-.36 1.05-.72 2.01-2.01 2.01-2.01s.81-1.14.96-1.56c.15-.42.12-.84-.21-1.14zM12.036 2.04c-5.46 0-9.9 4.44-9.9 9.9 0 1.74.45 3.39 1.29 4.83l-1.02 3.24 3.33-1.02c1.38.81 3.03 1.29 4.77 1.29 5.46 0 9.9-4.44 9.9-9.9s-4.44-9.9-9.9-9.9z"/></svg>
-        </a>
-        <a href="https://t.me/Faanzy" target="_blank" aria-label="Telegram">
-          <svg class="ic24" viewBox="0 0 24 24"><path d="M9.78 18.65l.33-4.95L4.2 9.01l6.37-1.08 2.88-5.53L20 10.51l-1.01 9.14-9.21-1z"/></svg>
-        </a>
-        <a href="https://github.com/Faanzylosttt" target="_blank" aria-label="GitHub">
-          <svg class="ic24" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.64-1.33-2.22-.25-4.55-1.11-4.55-4.95 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.72c0 .27.18.58.69.48C19.13 20.17 22 16.42 22 12c0-5.52-4.48-10-10-10z"/></svg>
-        </a>
-        <a href="mailto:yanzyt@gmail.com" aria-label="Email">
-          <svg class="ic24" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <!-- MODAL TANYA AI -->
-  <div id="aiModal" class="modal">
-    <div class="modal-content">
-      <span class="close">&times;</span>
-      <h3>Tanya AI (OpenAI)</h3>
-      <textarea id="aiAsk" rows="4" placeholder="Apa yang ingin kamu tanyakan?"></textarea>
-      <button id="aiSend">Kirim</button>
-      <pre id="aiRes"></pre>
     </div>
-  </div>
 
-  <footer>
-    &copy; <span id="yr"></span> Faanzy – Dibuat dengan vanilla JS &amp; SVG.
-  </footer>
+    <button class="new-chat" id="newChat">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Obrolan Baru
+    </button>
 
-  <script src="app.js"></script>
+    <div class="panel">
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Model AI
+      </h2>
+      <div class="field">
+        <label>Pilih dari daftar</label>
+        <select id="modelSelect"><option value="">memuat…</option></select>
+      </div>
+      <div class="field">
+        <label>Atau ketik nama model sendiri</label>
+        <input type="text" id="modelManual" placeholder="mis: deepseek-v4.1-flash-1017" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <button class="new-chat small" id="reloadModels">↻ Coba muat ulang</button>
+      </div>
+      <div class="field">
+        <label>Kreativitas · <span class="range-value" id="tempVal">0.7</span></label>
+        <div class="range-row">
+          <input type="range" id="tempRange" min="0" max="2" step="0.1" value="0.7">
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Kepribadian
+      </h2>
+      <div class="field">
+        <textarea id="systemPrompt" rows="4" placeholder="Contoh: Kamu asisten yang ramah dan ringkas…"></textarea>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 2l-2 2m-7.6 7.6a5 5 0 11-7.1 7.1 5 5 0 017.1-7.1zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3"/></svg>
+        API Key
+      </h2>
+      <div class="field">
+        <input type="password" id="apiKeyInput" placeholder="sk-…" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Worker Proxy (opsional)
+      </h2>
+      <div class="field">
+        <input type="text" id="workerInput" placeholder="https://xxx.workers.dev" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="help-text">Isi kalau deploy Cloudflare Worker — paling andal untuk lewati CORS. Kosong = pakai proxy publik.</div>
+    </div>
+
+    <div class="panel">
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+        Diagnostik
+      </h2>
+      <div class="field">
+        <button class="new-chat small" id="testBtn">Test Koneksi</button>
+      </div>
+      <div class="diag-log" id="diagLog"></div>
+    </div>
+
+    <div class="sidebar-footer">powered by <span>bansos.gratis</span></div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+      <div class="model-badge">
+        <span class="dot" id="modelDot"></span>
+        <span id="modelBadgeText">memuat…</span>
+      </div>
+      <div class="topbar-spacer"></div>
+      <button class="icon-btn" id="clearBtn" title="Hapus riwayat" aria-label="Hapus riwayat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
+      </button>
+    </header>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="composer-wrap">
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="Tulis pesan… (Enter kirim, Shift+Enter baris baru)" autocomplete="off"></textarea>
+        <button class="send-btn" id="sendBtn" aria-label="Kirim">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 8 6 8-16-8z"/></svg>
+        </button>
+      </div>
+      <div class="hint">Sketch AI bisa keliru — periksa jawaban penting ya ✎</div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   KONFIG
+   ========================================================= */
+const BASE_URL = 'https://bansos.gratis/v1';
+const DEFAULT_KEY = 'sk-hXIS07OdMuQFhdkHYlzJdJhonMMQNfMoD4vihTgHDNrCy9nE';
+const DEFAULT_SYSTEM = 'Kamu adalah Sketch AI, asisten yang ramah, cerdas, dan ringkas. Jawab dengan bahasa yang sama seperti pengguna. Gunakan markdown bila membantu.';
+
+/* Model asli yang tersedia di bansos.gratis — dipakai kalau /models gagal */
+const FALLBACK_MODELS = [
+  'deepseek-v4.1-flash-1017',
+  'claude-fable-5.2',
+  'gpt-6.2-astra',
+  'glm-5.4',
+  'kimi-k3.1-pro',
+  'qwen4-max',
+  'claude-opus-5.5'
+];
+
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem('sketchai:'+k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('sketchai:'+k, JSON.stringify(v)); }catch(e){} }
+};
+
+const state = {
+  apiKey    : LS.get('apiKey', DEFAULT_KEY) || DEFAULT_KEY,
+  model     : LS.get('model', ''),
+  system    : LS.get('system', DEFAULT_SYSTEM),
+  temp      : LS.get('temp', 0.7),
+  workerUrl : LS.get('workerUrl', ''),
+  models    : [],
+  modelsFromApi: false,
+  messages  : [],
+  busy      : false,
+  controller: null,
+  streamSeq : 0,
+  viaProxy  : false,
+  lastPath  : ''
+};
+
+const $ = id => document.getElementById(id);
+const el = {
+  sidebar:$('sidebar'), overlay:$('overlay'), menuBtn:$('menuBtn'), newChat:$('newChat'),
+  clearBtn:$('clearBtn'), modelSelect:$('modelSelect'), modelManual:$('modelManual'),
+  modelBadgeText:$('modelBadgeText'), modelDot:$('modelDot'), tempRange:$('tempRange'),
+  tempVal:$('tempVal'), systemPrompt:$('systemPrompt'), apiKeyInput:$('apiKeyInput'),
+  workerInput:$('workerInput'), messages:$('messages'), input:$('input'),
+  sendBtn:$('sendBtn'), toast:$('toast'), reloadModels:$('reloadModels'),
+  testBtn:$('testBtn'), diagLog:$('diagLog')
+};
+
+/* =========================================================
+   UTIL
+   ========================================================= */
+function toast(msg, ms=2600){
+  el.toast.textContent = msg;
+  el.toast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>el.toast.classList.remove('show'), ms);
+}
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* =========================================================
+   MARKDOWN
+   ========================================================= */
+function renderMarkdown(src){
+  let text = escapeHtml(String(src));
+
+  const codeBlocks = [];
+  text = text.replace(/```(\w+)?\n?([\s\S]*?)```/g, (_, lang, code) => {
+    const id = 'CB' + codeBlocks.length;
+    codeBlocks.push({ lang: (lang||'code'), code });
+    return '\u0000' + id + '\u0000';
+  });
+
+  text = text.replace(/^### (.*)$/gm, '<h3>$1</h3>');
+  text = text.replace(/^## (.*)$/gm, '<h2>$1</h2>');
+  text = text.replace(/^# (.*)$/gm, '<h1>$1</h1>');
+
+  text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  text = text.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  text = text.replace(/^---$/gm, '<hr>');
+
+  text = text.replace(/(^|\n)((?:\s*[-*] .*(?:\n|$))+)/g, (m, pre, block) => {
+    const items = block.trim().split(/\n/).map(l => l.replace(/^\s*[-*]\s+/, ''));
+    return pre + '<ul>' + items.map(i => '<li>'+i+'</li>').join('') + '</ul>';
+  });
+  text = text.replace(/(^|\n)((?:\s*\d+\. .*(?:\n|$))+)/g, (m, pre, block) => {
+    const items = block.trim().split(/\n/).map(l => l.replace(/^\s*\d+\.\s+/, ''));
+    return pre + '<ol>' + items.map(i => '<li>'+i+'</li>').join('') + '</ol>';
+  });
+
+  const parts = text.split(/\n{2,}/).map(p => {
+    p = p.trim();
+    if(!p) return '';
+    if(/^<(h[1-3]|ul|ol|hr|p|div|pre)/i.test(p)) return p;
+    return '<p>' + p.replace(/\n/g, '<br>') + '</p>';
+  });
+  text = parts.filter(Boolean).join('');
+
+  text = text.replace(/\u0000(CB\d+)\u0000/g, (_, id) => {
+    const b = codeBlocks[parseInt(id.slice(2))];
+    if(!b) return '';
+    return '<div class="code-block"><div class="code-head"><span>'+escapeHtml(b.lang)+'</span><button data-copy="1">Copy</button></div><pre><code>'+escapeHtml(b.code)+'</code></pre></div>';
+  });
+
+  return text;
+}
+
+/* =========================================================
+   PROBE — cek reachability tanpa CORS
+   ========================================================= */
+async function probe(url){
+  try {
+    await fetch(url, { mode:'no-cors', cache:'no-store' });
+    return true;
+  } catch(e){
+    return false;
+  }
+}
+
+/* =========================================================
+   FETCHSAFE — multi-jalur dengan preservasi header
+   ========================================================= */
+async function fetchSafe(url, options = {}){
+  const errors = [];
+  const originalHeaders = { ...(options.headers || {}) };
+  const method = options.method || 'GET';
+  const body = options.body;
+  const signal = options.signal;
+
+  /* 1) DIRECT -------------------------------------------------- */
+  try {
+    const res = await fetch(url, { method, headers: originalHeaders, body, signal });
+    state.viaProxy = false;
+    state.lastPath = 'direct';
+    return res;
+  } catch(e){
+    if(e.name === 'AbortError') throw e;
+    errors.push('direct: ' + e.message);
+  }
+
+  /* 2) WORKER pribadi (kalau diisi) ---------------------------- */
+  if(state.workerUrl){
+    try {
+      const res = await fetch(state.workerUrl + '?url=' + encodeURIComponent(url), {
+        method, headers: originalHeaders, body, signal
+      });
+      state.viaProxy = true;
+      state.lastPath = 'worker';
+      return res;
+    } catch(e){
+      if(e.name === 'AbortError') throw e;
+      errors.push('worker: ' + e.message);
+    }
+  }
+
+  /* 3) PROXY PUBLIK dengan variasi header --------------------- */
+  // Variasi 1: header asli (Authorization: Bearer sk-...)
+  // Variasi 2: header asli + x-api-key ditambahkan (dua-duanya)
+  // Variasi 3: HANYA x-api-key (tanpa Authorization)
+  const variants = [{ name:'auth', headers: originalHeaders }];
+
+  const authHeader = originalHeaders['Authorization'] || originalHeaders['authorization'] || '';
+  if(authHeader){
+    const bareKey = authHeader.replace(/^Bearer\s+/i, '').trim();
+    if(bareKey){
+      // Variasi 2: tambah x-api-key
+      const withX = { ...originalHeaders, 'x-api-key': bareKey };
+      variants.push({ name:'auth+xkey', headers: withX });
+
+      // Variasi 3: hanya x-api-key
+      const onlyX = {};
+      for(const k of Object.keys(originalHeaders)){
+        if(k.toLowerCase() === 'authorization') continue;
+        onlyX[k] = originalHeaders[k];
+      }
+      onlyX['x-api-key'] = bareKey;
+      variants.push({ name:'xkey-only', headers: onlyX });
+    }
+  }
+
+  const proxies = [
+    { name:'corsproxy', build: u => 'https://corsproxy.io/?url=' + encodeURIComponent(u) },
+    { name:'codetabs',  build: u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u) },
+    { name:'allorigins',build: u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u) }
+  ];
+
+  for(const variant of variants){
+    for(const proxy of proxies){
+      try {
+        const res = await fetch(proxy.build(url), {
+          method, headers: variant.headers, body, signal
+        });
+
+        // 401/403 → cek apakah header di-strip atau key salah
+        if(res.status === 401 || res.status === 403){
+          const errBody = await res.clone().text().catch(()=> '');
+          const stripped = /MISSING|missing/i.test(errBody);
+          const invalid  = /INVALID|invalid|expired|EXPIRED/i.test(errBody);
+          const tag = stripped ? '[HDR-STRIP]' : (invalid ? '[KEY-BAD]' : '[AUTH]');
+          errors.push(`${proxy.name}/${variant.name} ${tag}: ${errBody.slice(0, 100)}`);
+          continue;
+        }
+
+        state.viaProxy = true;
+        state.lastPath = proxy.name + '/' + variant.name;
+        return res;
+
+      } catch(e){
+        if(e.name === 'AbortError') throw e;
+        errors.push(`${proxy.name}/${variant.name}: ${e.message}`);
+      }
+    }
+  }
+
+  /* 4) VERDICT ------------------------------------------------- */
+  const internetOK = await probe('https://www.google.com/generate_204');
+  const bansosOK   = await probe('https://bansos.gratis/');
+
+  let verdict;
+  if(!internetOK){
+    verdict = '❌ TIDAK ADA INTERNET — cek Wi-Fi/data.';
+  } else if(!bansosOK){
+    verdict = '❌ INTERNET OK tapi bansos.gratis TIDAK TERJANGKAU — kemungkinan diblokir DNS/ISP/adblock. Coba DNS 1.1.1.1 atau hotspot HP.';
+  } else {
+    verdict = '⚠️ INTERNET & DOMAIN OK tapi semua proxy gagal — kemungkinan header auth di-strip. SOLUSI: deploy Cloudflare Worker (isi kolom Worker Proxy di sidebar).';
+  }
+
+  throw new Error(errors.join('\n') + '\n\n' + verdict);
+}
+
+/* =========================================================
+   MODEL LISTING
+   ========================================================= */
+function extractModelIds(data){
+  const pick = m => (typeof m === 'string') ? m : (m && (m.id || m.name || m.model || m.slug));
+  const arr = Array.isArray(data) ? data
+            : Array.isArray(data?.data) ? data.data
+            : Array.isArray(data?.models) ? data.models
+            : Array.isArray(data?.result) ? data.result
+            : null;
+  if(!arr) return [];
+  return arr.map(pick).filter(Boolean);
+}
+
+function applyModelList(ids, fromApi){
+  state.models = ids;
+  state.modelsFromApi = fromApi;
+
+  const current = state.model;
+  el.modelSelect.innerHTML = ids.map(id =>
+    `<option value="${escapeHtml(id)}">${escapeHtml(id)}</option>`
+  ).join('');
+
+  if(current && ids.includes(current)){
+    el.modelSelect.value = current;
+  } else if(ids.length){
+    state.model = ids[0];
+    el.modelSelect.value = ids[0];
+    LS.set('model', state.model);
+  }
+  updateModelBadge();
+}
+
+async function loadModels(){
+  el.modelSelect.innerHTML = '<option value="">memuat…</option>';
+  el.modelBadgeText.textContent = 'memuat model…';
+  el.modelDot.classList.remove('err','warn');
+
+  const ctrl = new AbortController();
+  const timeout = setTimeout(() => ctrl.abort(), 12000);
+
+  let apiError = null;
+  try {
+    const res = await fetchSafe(BASE_URL + '/models', {
+      method: 'GET',
+      headers: {
+        'Authorization': 'Bearer ' + state.apiKey,
+        'Accept': 'application/json'
+      },
+      signal: ctrl.signal
+    });
+    clearTimeout(timeout);
+
+    if(!res.ok){
+      const t = await res.text().catch(()=> '');
+      apiError = 'HTTP ' + res.status + (t ? ' — ' + t.slice(0, 100) : '');
+      throw new Error(apiError);
+    }
+
+    let data;
+    try { data = await res.json(); }
+    catch(e){ apiError = 'Respons bukan JSON'; throw new Error(apiError); }
+
+    const ids = extractModelIds(data);
+    if(!ids.length){ apiError = 'Format tidak dikenali'; throw new Error(apiError); }
+
+    applyModelList(ids, true);
+    el.modelDot.classList.remove('err');
+    el.modelDot.classList.add('warn');
+    toast('✓ ' + ids.length + ' model dimuat via ' + state.lastPath);
+
+  } catch(err){
+    clearTimeout(timeout);
+    console.warn('[loadModels]', err);
+
+    applyModelList(FALLBACK_MODELS, false);
+    el.modelDot.classList.remove('warn');
+    el.modelDot.classList.add('err');
+    el.modelBadgeText.textContent = (state.model || 'pilih model') + ' · fallback';
+
+    const reason = apiError || err.message || 'tidak diketahui';
+    const firstLine = String(reason).split('\n')[0];
+    toast('⚠ Daftar model gagal (' + firstLine.slice(0, 90) + '). Pakai fallback bansos.', 5000);
+  }
+}
+
+function updateModelBadge(){
+  const manual = el.modelManual.value.trim();
+  const active = manual || state.model || '';
+  el.modelBadgeText.textContent = active || 'belum dipilih';
+  if(state.modelsFromApi){
+    el.modelDot.classList.remove('err');
+  }
+}
+
+/* =========================================================
+   PARSER RESPONS
+   ========================================================= */
+function extractDelta(json){
+  return json?.choices?.[0]?.delta?.content
+      ?? json?.choices?.[0]?.message?.content
+      ?? json?.choices?.[0]?.text
+      ?? json?.delta?.content
+      ?? json?.content
+      ?? '';
+}
+function extractFull(json){
+  return json?.choices?.[0]?.message?.content
+      ?? json?.choices?.[0]?.text
+      ?? json?.content
+      ?? '';
+}
+
+function parseSSEText(text, onDelta){
+  for(const raw of text.split('\n')){
+    const line = raw.trim();
+    if(!line.startsWith('data:')) continue;
+    const payload = line.slice(5).trim();
+    if(!payload || payload === '[DONE]') continue;
+    try {
+      const json = JSON.parse(payload);
+      const delta = extractDelta(json);
+      if(delta) onDelta(delta);
+    } catch(e){}
+  }
+}
+
+async function readStream(res, onDelta){
+  const ct = (res.headers.get('content-type') || '').toLowerCase();
+  const isSSE = ct.includes('text/event-stream');
+
+  if(!isSSE){
+    const text = await res.text();
+    if(!text.trim()) return;
+    if(text.includes('data:')){
+      parseSSEText(text, onDelta);
+      return;
+    }
+    try {
+      const json = JSON.parse(text);
+      const full = extractFull(json);
+      if(full) onDelta(full);
+    } catch(e){
+      onDelta(text);
+    }
+    return;
+  }
+
+  const reader = res.body.getReader();
+  const dec = new TextDecoder('utf-8');
+  let buffer = '';
+
+  while(true){
+    const { value, done } = await reader.read();
+    if(done) break;
+    buffer += dec.decode(value, { stream: true });
+
+    let nl;
+    while((nl = buffer.indexOf('\n')) !== -1){
+      const line = buffer.slice(0, nl).trim();
+      buffer = buffer.slice(nl + 1);
+      if(!line || !line.startsWith('data:')) continue;
+      const payload = line.slice(5).trim();
+      if(!payload || payload === '[DONE]') continue;
+      try {
+        const json = JSON.parse(payload);
+        const delta = extractDelta(json);
+        if(delta) onDelta(delta);
+      } catch(e){}
+    }
+  }
+
+  const tail = buffer.trim();
+  if(tail && tail.startsWith('data:')){
+    const payload = tail.slice(5).trim();
+    if(payload && payload !== '[DONE]'){
+      try {
+        const json = JSON.parse(payload);
+        const delta = extractDelta(json);
+        if(delta) onDelta(delta);
+      } catch(e){}
+    }
+  }
+}
+
+/* =========================================================
+   CHAT STREAMING + FALLBACK
+   ========================================================= */
+async function streamChat(messages, onDelta, onDone, onError){
+  const streamId = state.streamSeq;
+  state.controller = new AbortController();
+
+  try {
+    const res = await fetchSafe(BASE_URL + '/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + state.apiKey
+      },
+      body: JSON.stringify({
+        model: state.model,
+        messages,
+        temperature: state.temp,
+        stream: true
+      }),
+      signal: state.controller.signal
+    });
+
+    if(!res.ok){
+      const t = await res.text().catch(()=> '');
+      throw new Error('HTTP ' + res.status + (t ? ' — ' + t.slice(0, 200) : ''));
+    }
+
+    await readStream(res, (delta) => {
+      if(streamId !== state.streamSeq) return;
+      onDelta(delta);
+    });
+    if(streamId === state.streamSeq) onDone();
+    return;
+
+  } catch(e){
+    if(e.name === 'AbortError'){ if(streamId === state.streamSeq) onDone(); return; }
+    console.warn('[streamChat] streaming gagal, coba non-streaming:', e.message);
+  }
+
+  try {
+    const res = await fetchSafe(BASE_URL + '/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + state.apiKey
+      },
+      body: JSON.stringify({
+        model: state.model,
+        messages,
+        temperature: state.temp,
+        stream: false
+      }),
+      signal: state.controller.signal
+    });
+
+    if(!res.ok){
+      const t = await res.text().catch(()=> '');
+      throw new Error('HTTP ' + res.status + (t ? ' — ' + t.slice(0, 200) : ''));
+    }
+
+    const text = await res.text();
+    let content = '';
+    try {
+      const json = JSON.parse(text);
+      content = extractFull(json);
+    } catch(e){
+      if(text.includes('data:')){
+        let tmp = '';
+        parseSSEText(text, (d) => { tmp += d; });
+        content = tmp;
+      } else {
+        content = text;
+      }
+    }
+
+    if(streamId === state.streamSeq){
+      if(content) onDelta(content);
+      onDone();
+    }
+  } catch(e){
+    if(e.name === 'AbortError'){ if(streamId === state.streamSeq) onDone(); return; }
+    if(streamId === state.streamSeq) onError(e);
+  }
+}
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+function renderEmpty(){
+  el.messages.innerHTML = `
+    <div class="empty">
+      <div class="empty-doodle">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#26221c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 8l5 12 13 5-13 5-5 12-5-12-13-5 13-5 5-12z"/>
+          <circle cx="14" cy="48" r="3"/>
+          <circle cx="50" cy="46" r="2.5"/>
+          <path d="M8 34c4-4 8-4 12 0"/>
+        </svg>
+      </div>
+      <h2>Halo! Aku <em>Sketch AI</em></h2>
+      <p>Pilih model di kiri, lalu mulai ngobrol. Atau coba salah satu topik ini:</p>
+      <div class="chips">
+        <button class="chip" data-prompt="Jelaskan apa itu machine learning dengan bahasa sederhana.">✎ Apa itu ML?</button>
+        <button class="chip" data-prompt="Buatkan puisi pendek tentang kopi pagi.">☕ Puisi kopi</button>
+        <button class="chip" data-prompt="Tulis fungsi Python untuk membalik string.">⚙️ Kode Python</button>
+        <button class="chip" data-prompt="Beri 5 tips produktivitas yang praktis.">💡 Tips produktif</button>
+      </div>
+    </div>`;
+  el.messages.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      el.input.value = c.dataset.prompt;
+      autoResize();
+      sendMessage();
+    });
+  });
+}
+
+function hideEmpty(){
+  const empty = el.messages.querySelector('.empty');
+  if(empty) empty.remove();
+}
+
+function addMessageEl(role, content, opts = {}){
+  const row = document.createElement('div');
+  row.className = 'row ' + role;
+
+  const avatar = document.createElement('div');
+  avatar.className = 'avatar';
+  avatar.innerHTML = role === 'user'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9L12 3z"/></svg>';
+
+  const bubbleWrap = document.createElement('div');
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+
+  if(role === 'user'){
+    bubble.innerHTML = escapeHtml(content).replace(/\n/g, '<br>');
+  } else if(opts.typing){
+    bubble.innerHTML = '<div class="typing"><i></i><i></i><i></i></div>';
+  } else {
+    bubble.innerHTML = renderMarkdown(content);
+  }
+
+  bubbleWrap.appendChild(bubble);
+  bubble.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-copy]');
+    if(!btn) return;
+    const pre = btn.closest('.code-block')?.querySelector('pre code');
+    if(pre) navigator.clipboard.writeText(pre.textContent).then(() => toast('Kode tersalin ✓'));
+  });
+
+  row.appendChild(avatar);
+  row.appendChild(bubbleWrap);
+  el.messages.appendChild(row);
+  el.messages.scrollTop = el.messages.scrollHeight;
+  return { row, bubble, bubbleWrap };
+}
+
+function attachActions(bubbleWrap, content, regenFn){
+  const actions = document.createElement('div');
+  actions.className = 'msg-actions';
+  actions.innerHTML = `<button data-act="copy">Salin</button><button data-act="regen">Ulangi</button>`;
+  actions.addEventListener('click', (e) => {
+    const act = e.target.dataset.act;
+    if(act === 'copy'){
+      navigator.clipboard.writeText(content).then(() => toast('Tersalin ✓'));
+    } else if(act === 'regen'){
+      regenFn();
+    }
+  });
+  bubbleWrap.appendChild(actions);
+}
+
+/* =========================================================
+   KIRIM
+   ========================================================= */
+async function sendMessage(){
+  if(state.busy) return;
+  const text = el.input.value.trim();
+  if(!text) return;
+
+  const activeModel = (el.modelManual.value.trim() || el.modelSelect.value || state.model || '').trim();
+  if(!activeModel){
+    toast('Pilih model dulu di sidebar');
+    openSidebar();
+    return;
+  }
+  state.model = activeModel;
+
+  el.input.value = '';
+  autoResize();
+  hideEmpty();
+
+  state.messages.push({ role: 'user', content: text });
+  addMessageEl('user', text);
+
+  await runAssistant();
+}
+
+async function regenerate(){
+  if(state.busy) return;
+  const last = state.messages[state.messages.length - 1];
+  if(last && last.role === 'assistant'){
+    state.messages.pop();
+    const rows = el.messages.querySelectorAll('.row.ai');
+    if(rows.length) rows[rows.length - 1].remove();
+  }
+  if(!state.messages.some(m => m.role === 'user')){
+    toast('Belum ada pesan untuk diulang');
+    return;
+  }
+  await runAssistant();
+}
+
+async function runAssistant(){
+  state.busy = true;
+  state.streamSeq++;
+  const mySeq = state.streamSeq;
+
+  setSendStop(true);
+
+  const { bubble, bubbleWrap } = addMessageEl('ai', '', { typing: true });
+
+  const apiMessages = [];
+  if(state.system.trim()) apiMessages.push({ role:'system', content: state.system.trim() });
+  for(const m of state.messages) apiMessages.push({ role: m.role, content: m.content });
+
+  let full = '';
+  let firstChunk = true;
+
+  const finish = (finalText, isError = false) => {
+    if(mySeq !== state.streamSeq) return;
+
+    bubbleWrap.innerHTML = '';
+    const fb = document.createElement('div');
+    fb.className = 'bubble';
+    fb.innerHTML = finalText;
+    bubbleWrap.appendChild(fb);
+
+    if(!isError){
+      attachActions(bubbleWrap, full, regenerate);
+    }
+
+    state.busy = false;
+    setSendStop(false);
+    el.messages.scrollTop = el.messages.scrollHeight;
+  };
+
+  await streamChat(
+    apiMessages,
+    (delta) => {
+      if(mySeq !== state.streamSeq) return;
+      if(firstChunk){ bubble.innerHTML = ''; firstChunk = false; }
+      full += delta;
+      bubble.innerHTML = renderMarkdown(full);
+      el.messages.scrollTop = el.messages.scrollHeight;
+    },
+    () => {
+      if(mySeq !== state.streamSeq) return;
+      if(!full){
+        finish('<p><em>(tidak ada respons dari server)</em></p>', true);
+        return;
+      }
+      state.messages.push({ role: 'assistant', content: full });
+      finish(renderMarkdown(full), false);
+    },
+    (err) => {
+      if(mySeq !== state.streamSeq) return;
+      console.error('[runAssistant]', err);
+      finish(
+        '<p><strong>⚠ Gagal:</strong> ' + escapeHtml(err.message || 'unknown error') + '</p>' +
+        '<p style="font-size:14px;color:#6b6156">Klik <em>Test Koneksi</em> di sidebar untuk diagnosa. Kalau semua proxy gagal, isi kolom <em>Worker Proxy</em> dengan URL Cloudflare Worker.</p>',
+        true
+      );
+    }
+  );
+}
+
+function setSendStop(isStop){
+  if(isStop){
+    el.sendBtn.classList.add('stop');
+    el.sendBtn.disabled = false;
+    el.sendBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+  } else {
+    el.sendBtn.classList.remove('stop');
+    el.sendBtn.disabled = false;
+    el.sendBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 8 6 8-16-8z"/></svg>';
+  }
+}
+
+function stopGeneration(){
+  if(state.controller){
+    try { state.controller.abort(); } catch(e){}
+  }
+}
+
+/* =========================================================
+   DIAGNOSTIK
+   ========================================================= */
+async function runDiagnostics(){
+  const log = el.diagLog;
+  log.classList.add('show');
+  log.innerHTML = '<div class="info">Menjalankan diagnosa…</div>';
+
+  const lines = [];
+  const add = (cls, txt) => {
+    lines.push(`<span class="${cls}">${escapeHtml(txt)}</span>`);
+    log.innerHTML = lines.join('\n');
+  };
+
+  /* 1) INTERNET */
+  add('info', '── 1) Koneksi internet ──');
+  const gOK = await probe('https://www.google.com/generate_204');
+  add(gOK ? 'ok' : 'err', 'google generate_204 → ' + (gOK ? 'OK' : 'GAGAL'));
+
+  /* 2) REACHABILITY */
+  add('info', '── 2) Reachability bansos.gratis ──');
+  const b1 = await probe('https://bansos.gratis/');
+  add(b1 ? 'ok' : 'err', 'halaman depan → ' + (b1 ? 'TERJANGKAU' : 'TIDAK TERJANGKAU'));
+  const b2 = await probe('https://bansos.gratis/v1/models');
+  add(b2 ? 'ok' : 'err', '/v1/models → ' + (b2 ? 'TERJANGKAU' : 'TIDAK TERJANGKAU'));
+
+  /* 3) DIRECT */
+  add('info', '── 3) Direct fetch (dengan Authorization) ──');
+  try {
+    const r = await fetch('https://bansos.gratis/v1/models', {
+      headers: { 'Authorization': 'Bearer ' + state.apiKey }
+    });
+    add(r.ok ? 'ok' : 'err', `/models → HTTP ${r.status} ${r.statusText}`);
+    const t = await r.text();
+    add(r.ok ? 'ok' : 'err', '  ' + t.slice(0, 140).replace(/\n/g, ' '));
+  } catch(e){
+    add('err', '/models → ' + e.message + ' (CORS / blocked)');
+  }
+
+  /* 4) WORKER (kalau ada) */
+  if(state.workerUrl){
+    add('info', '── 4) Worker pribadi ──');
+    try {
+      const r = await fetch(state.workerUrl + '?url=' + encodeURIComponent('https://bansos.gratis/v1/models'), {
+        headers: { 'Authorization': 'Bearer ' + state.apiKey }
+      });
+      add(r.ok ? 'ok' : 'err', `worker → HTTP ${r.status}`);
+    } catch(e){
+      add('err', 'worker → ' + e.message);
+    }
+  }
+
+  /* 5) PROXY PUBLIK dengan 3 variasi */
+  add('info', '── 5) Proxy publik × 3 variasi header ──');
+  const bareKey = state.apiKey;
+  const h1 = { 'Authorization': 'Bearer ' + bareKey };
+  const h2 = { 'Authorization': 'Bearer ' + bareKey, 'x-api-key': bareKey };
+  const h3 = { 'x-api-key': bareKey };
+  const variantList = [
+    ['auth', h1],
+    ['auth+xkey', h2],
+    ['xkey-only', h3]
+  ];
+  const proxyList = [
+    ['corsproxy', 'https://corsproxy.io/?url=' + encodeURIComponent('https://bansos.gratis/v1/models')],
+    ['codetabs',  'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent('https://bansos.gratis/v1/models')],
+    ['allorigins','https://api.allorigins.win/raw?url=' + encodeURIComponent('https://bansos.gratis/v1/models')]
+  ];
+
+  for(const [vname, headers] of variantList){
+    for(const [pname, url] of proxyList){
+      try {
+        const r = await fetch(url, { headers });
+        let tag = r.status >= 200 && r.status < 300 ? 'ok' : 'err';
+        let note = `HTTP ${r.status}`;
+        if(r.status === 401 || r.status === 403){
+          const body = await r.clone().text().catch(()=> '');
+          if(/MISSING|missing/i.test(body)) note += ' [HDR-STRIP]';
+          else if(/INVALID|invalid/i.test(body)) note += ' [KEY-BAD]';
+        }
+        add(tag, `${pname}/${vname} → ${note}`);
+      } catch(e){
+        add('err', `${pname}/${vname} → ${e.message}`);
+      }
+    }
+  }
+
+  /* 6) CHAT TEST */
+  add('info', '── 6) Chat completion (non-stream) ──');
+  const model = (el.modelManual.value.trim() || el.modelSelect.value || state.model || '').trim();
+  if(!model){
+    add('info', 'lewati — belum ada model dipilih');
+  } else {
+    try {
+      const r = await fetch('https://bansos.gratis/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + state.apiKey },
+        body: JSON.stringify({ model, messages:[{role:'user', content:'hi'}], max_tokens:5, stream:false })
+      });
+      add(r.ok ? 'ok' : 'err', `POST (${model}) → HTTP ${r.status}`);
+      add(r.ok ? 'ok' : 'err', '  ' + (await r.text()).slice(0, 140).replace(/\n/g, ' '));
+    } catch(e){
+      add('err', 'POST → ' + e.message);
+    }
+  }
+
+  toast('Diagnosa selesai — lihat panel Diagnostik');
+}
+
+/* =========================================================
+   UI HELPERS
+   ========================================================= */
+function autoResize(){
+  el.input.style.height = 'auto';
+  el.input.style.height = Math.min(el.input.scrollHeight, 180) + 'px';
+}
+function openSidebar(){ el.sidebar.classList.add('open'); el.overlay.classList.add('show'); }
+function closeSidebar(){ el.sidebar.classList.remove('open'); el.overlay.classList.remove('show'); }
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+el.menuBtn.addEventListener('click', openSidebar);
+el.overlay.addEventListener('click', closeSidebar);
+
+el.newChat.addEventListener('click', () => {
+  stopGeneration();
+  state.streamSeq++;
+  state.messages = [];
+  state.busy = false;
+  setSendStop(false);
+  renderEmpty();
+  closeSidebar();
+  toast('Obrolan baru dimulai');
+});
+
+el.clearBtn.addEventListener('click', () => {
+  if(!state.messages.length){ toast('Riwayat sudah kosong'); return; }
+  stopGeneration();
+  state.streamSeq++;
+  state.messages = [];
+  state.busy = false;
+  setSendStop(false);
+  renderEmpty();
+  toast('Riwayat dihapus');
+});
+
+el.modelSelect.addEventListener('change', () => {
+  state.model = el.modelSelect.value;
+  el.modelManual.value = '';
+  LS.set('model', state.model);
+  updateModelBadge();
+  if(state.model) toast('Model: ' + state.model);
+});
+
+el.modelManual.addEventListener('input', () => {
+  const v = el.modelManual.value.trim();
+  if(v){
+    state.model = v;
+    LS.set('model', v);
+  }
+  updateModelBadge();
+});
+
+el.tempRange.addEventListener('input', () => {
+  state.temp = parseFloat(el.tempRange.value);
+  el.tempVal.textContent = state.temp.toFixed(1);
+  LS.set('temp', state.temp);
+});
+
+el.systemPrompt.addEventListener('input', () => {
+  state.system = el.systemPrompt.value;
+  LS.set('system', state.system);
+});
+
+el.apiKeyInput.addEventListener('input', () => {
+  state.apiKey = el.apiKeyInput.value.trim();
+  LS.set('apiKey', state.apiKey);
+});
+
+el.workerInput.addEventListener('input', () => {
+  state.workerUrl = el.workerInput.value.trim();
+  LS.set('workerUrl', state.workerUrl);
+});
+
+el.reloadModels.addEventListener('click', () => { loadModels(); });
+el.testBtn.addEventListener('click', runDiagnostics);
+
+el.input.addEventListener('input', autoResize);
+el.input.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){
+    e.preventDefault();
+    if(state.busy) return;
+    sendMessage();
+  }
+});
+
+el.sendBtn.addEventListener('click', () => {
+  if(state.busy) stopGeneration();
+  else sendMessage();
+});
+
+/* =========================================================
+   INIT
+   ========================================================= */
+(function init(){
+  el.apiKeyInput.value = state.apiKey;
+  el.workerInput.value = state.workerUrl;
+  el.systemPrompt.value = state.system;
+  el.tempRange.value = state.temp;
+  el.tempVal.textContent = state.temp.toFixed(1);
+  renderEmpty();
+  loadModels().catch(err => console.warn('init loadModels:', err));
+})();
+</script>
 </body>
 </html>
