@@ -143,35 +143,29 @@ input[type="range"]::-webkit-slider-thumb{
 .icon-btn{
   width:42px;height:42px;flex:none;display:grid;place-items:center;background:var(--glass);
   border:2.5px solid var(--line);border-radius:14px;cursor:pointer;box-shadow:var(--shadow-tiny);
-  transition:transform .25s var(--ease),background .25s;
 }
-.icon-btn:hover{background:#fff}
 .icon-btn svg{width:19px;height:19px}
 
 .messages{
   flex:1;overflow-y:auto;overflow-x:hidden;padding:26px 20px 8px;
-  scroll-behavior:smooth;display:flex;flex-direction:column;gap:18px;
+  display:flex;flex-direction:column;gap:18px;
 }
 .empty{margin:auto;text-align:center;max-width:620px;padding:20px}
 .empty-doodle{
   width:130px;height:130px;margin:0 auto 18px;display:grid;place-items:center;background:var(--glass);
   border:3px solid var(--line);border-radius:var(--sketch-3);box-shadow:var(--shadow-soft);
-  animation:floaty 5s ease-in-out infinite;
 }
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
 .empty-doodle svg{width:74px;height:74px}
-.empty h2{font-family:var(--font-hand);font-size:clamp(26px,5vw,36px);margin:0 0 10px;letter-spacing:.5px;line-height:1.15}
+.empty h2{font-family:var(--font-hand);font-size:clamp(26px,5vw,36px);margin:0 0 10px;letter-spacing:.5px}
 .empty h2 em{font-style:normal;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .empty p{margin:0 0 22px;color:var(--ink-soft);font-size:17px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .chip{
   font-family:var(--font-body);font-size:14.5px;color:var(--ink);padding:9px 16px;
   background:rgba(255,255,255,.7);border:2px solid rgba(43,38,32,.7);border-radius:var(--sketch);
-  cursor:pointer;box-shadow:var(--shadow-tiny);
-  transition:transform .28s var(--ease),background .28s;
+  cursor:pointer;box-shadow:var(--shadow-tiny);white-space:nowrap;
 }
-.chip:hover{background:#fff;transform:translateY(-3px) rotate(-1.2deg)}
-.chip:active{transform:scale(.95)}
+.chip:hover{background:#fff}
 
 .row{display:flex;gap:12px;max-width:88%}
 .row.user{margin-left:auto;flex-direction:row-reverse}
@@ -181,8 +175,8 @@ input[type="range"]::-webkit-slider-thumb{
   font-weight:700;font-size:16px;border:2.5px solid var(--line);border-radius:var(--sketch-3);
   box-shadow:var(--shadow-tiny);user-select:none;
 }
-.row.ai .avatar{background:linear-gradient(135deg,#fff3e2,#ffe2c6);color:var(--ink)}
-.row.user .avatar{background:linear-gradient(135deg,#e7e3ff,#d6cfff);color:var(--ink)}
+.row.ai .avatar{background:linear-gradient(135deg,#fff3e2,#ffe2c6)}
+.row.user .avatar{background:linear-gradient(135deg,#e7e3ff,#d6cfff)}
 .avatar svg{width:22px;height:22px}
 
 .bubble{
@@ -190,8 +184,8 @@ input[type="range"]::-webkit-slider-thumb{
   box-shadow:var(--shadow-tiny);font-size:16.5px;line-height:1.6;word-break:break-word;
   overflow-wrap:anywhere;
 }
-.row.ai .bubble{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:var(--sketch-2)}
-.row.user .bubble{background:linear-gradient(135deg,#efeaff,#e3dcff);border-radius:var(--sketch)}
+.row.ai .bubble{background:var(--glass);border-radius:var(--sketch-2)}
+.row.user .bubble{background:linear-gradient(135deg,#efeaff,#e3dcff)}
 .bubble p{margin:0 0 10px}
 .bubble p:last-child{margin-bottom:0}
 .bubble h1,.bubble h2,.bubble h3{font-family:var(--font-hand);margin:14px 0 8px;line-height:1.25}
@@ -202,7 +196,7 @@ input[type="range"]::-webkit-slider-thumb{
 .bubble code{font-family:var(--font-mono);font-size:13.5px;background:rgba(43,38,32,.08);padding:2px 6px;border-radius:6px}
 
 .typing{display:inline-flex;gap:6px;align-items:center;padding:4px 2px}
-.typing i{width:9px;height:9px;border-radius:50%;background:var(--ink-soft);display:block;animation:bounce 1.3s infinite var(--ease)}
+.typing i{width:9px;height:9px;border-radius:50%;background:var(--ink-soft);display:block;animation:bounce 1.3s infinite}
 .typing i:nth-child(2){animation-delay:.16s}
 .typing i:nth-child(3){animation-delay:.32s}
 @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-8px);opacity:1}}
@@ -218,7 +212,7 @@ input[type="range"]::-webkit-slider-thumb{
 .composer-wrap{
   flex:none;padding:12px 20px calc(18px + env(safe-area-inset-bottom));
   background:linear-gradient(0deg,rgba(251,247,239,.96),rgba(251,247,239,.4));
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
 }
 .composer{
   display:flex;align-items:flex-end;gap:10px;padding:9px 10px 9px 18px;
@@ -239,23 +233,18 @@ input[type="range"]::-webkit-slider-thumb{
   background:linear-gradient(135deg,var(--accent),#a58bff);border:2.5px solid var(--line);
   border-radius:50%;cursor:pointer;box-shadow:var(--shadow-tiny);
 }
-.send-btn:active{transform:scale(.9)}
-.send-btn:disabled{opacity:.42;cursor:not-allowed}
 .send-btn svg{width:20px;height:20px;color:#fff}
 .send-btn.stop{background:linear-gradient(135deg,#ff8f6b,#ff6b6b)}
 .hint{text-align:center;font-size:12.5px;color:var(--ink-faint);margin-top:9px}
 
-.overlay{
-  position:fixed;inset:0;background:rgba(38,34,28,.35);
-  opacity:0;pointer-events:none;transition:opacity .35s var(--ease);z-index:35;
-}
+.overlay{position:fixed;inset:0;background:rgba(38,34,28,.35);opacity:0;pointer-events:none;transition:opacity .35s;z-index:35}
 .overlay.show{opacity:1;pointer-events:auto}
 
 .toast{
   position:fixed;left:50%;bottom:26px;transform:translate(-50%,24px);padding:11px 22px;
   font-family:var(--font-hand);font-size:15px;color:var(--ink);background:rgba(255,255,255,.94);
   border:2.5px solid var(--line);border-radius:var(--sketch);box-shadow:var(--shadow-soft);
-  opacity:0;pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease);
+  opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;
   z-index:100;max-width:88vw;text-align:center;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -264,7 +253,7 @@ input[type="range"]::-webkit-slider-thumb{
   font-family:var(--font-mono);font-size:11px;line-height:1.55;color:var(--ink);
   background:rgba(255,255,255,.75);border:1.5px solid rgba(43,38,32,.35);border-radius:10px;
   padding:9px 10px;margin-top:10px;white-space:pre-wrap;word-break:break-all;
-  max-height:280px;overflow-y:auto;display:none;
+  max-height:300px;overflow-y:auto;display:none;
 }
 .diag-log.show{display:block}
 .diag-log .ok{color:#2c8a5f;font-weight:600}
@@ -283,9 +272,6 @@ input[type="range"]::-webkit-slider-thumb{
   .messages{padding:18px 14px 6px}
   .composer-wrap{padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
   .row{max-width:95%}
-  .bubble{font-size:16px}
-  .empty-doodle{width:104px;height:104px}
-  .empty-doodle svg{width:58px;height:58px}
 }
 </style>
 </head>
@@ -322,7 +308,7 @@ input[type="range"]::-webkit-slider-thumb{
       </div>
       <div class="field">
         <label>Atau ketik nama model sendiri</label>
-        <input type="text" id="modelManual" placeholder="mis: deepseek-v4.1-flash-1017" autocomplete="off" spellcheck="false">
+        <input type="text" id="modelManual" placeholder="mis: claude-fable-5.2" autocomplete="off" spellcheck="false">
       </div>
       <div class="field">
         <button class="new-chat small" id="reloadModels">↻ Coba muat ulang</button>
@@ -411,13 +397,13 @@ const DEFAULT_KEY = 'sk-hXIS07OdMuQFhdkHYlzJdJhonMMQNfMoD4vihTgHDNrCy9nE';
 const DEFAULT_SYSTEM = 'Kamu adalah Sketch AI, asisten yang ramah, cerdas, dan ringkas. Jawab dengan bahasa yang sama seperti pengguna. Gunakan markdown bila membantu.';
 
 const FALLBACK_MODELS = [
-  'deepseek-v4.1-flash-1017',
   'claude-fable-5.2',
+  'claude-opus-5.5',
   'gpt-6.2-astra',
   'glm-5.4',
   'kimi-k3.1-pro',
   'qwen4-max',
-  'claude-opus-5.5'
+  'deepseek-v4.1-flash-1017'
 ];
 
 const LS = {
@@ -431,12 +417,10 @@ const state = {
   system    : LS.get('system', DEFAULT_SYSTEM),
   temp      : LS.get('temp', 0.7),
   models    : [],
-  modelsFromApi: false,
   messages  : [],
   busy      : false,
   controller: null,
   streamSeq : 0,
-  viaProxy  : false,
   lastPath  : ''
 };
 
@@ -492,70 +476,7 @@ function renderMarkdown(src){
 }
 
 /* =========================================================
-   PROBE
-   ========================================================= */
-async function probe(url){
-  try {
-    await fetch(url, { mode:'no-cors', cache:'no-store' });
-    return true;
-  } catch(e){
-    return false;
-  }
-}
-
-/* =========================================================
-   FETCHSAFE — direct + 2 proxy publik
-   ========================================================= */
-async function fetchSafe(url, options = {}){
-  const errors = [];
-  const { method = 'GET', headers = {}, body, signal } = options;
-
-  // 1) direct
-  try {
-    const res = await fetch(url, { method, headers, body, signal });
-    state.viaProxy = false;
-    state.lastPath = 'direct';
-    return res;
-  } catch(e){
-    if(e.name === 'AbortError') throw e;
-    errors.push('direct: ' + e.message);
-  }
-
-  // 2) proxy publik (2 saja)
-  const proxies = [
-    { name:'corsproxy', build: u => 'https://corsproxy.io/?url=' + encodeURIComponent(u) },
-    { name:'codetabs',  build: u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u) }
-  ];
-
-  for(const proxy of proxies){
-    try {
-      const res = await fetch(proxy.build(url), { method, headers, body, signal });
-      state.viaProxy = true;
-      state.lastPath = proxy.name;
-      return res;
-    } catch(e){
-      if(e.name === 'AbortError') throw e;
-      errors.push(proxy.name + ': ' + e.message);
-    }
-  }
-
-  // 3) verdict
-  const netOK = await probe('https://www.google.com/generate_204');
-  const bansosOK = await probe('https://bansos.gratis/');
-  let verdict;
-  if(!netOK){
-    verdict = '❌ TIDAK ADA INTERNET — browser tidak bisa akses apa pun. Cek Wi-Fi/data.';
-  } else if(!bansosOK){
-    verdict = '❌ Internet OK tapi bansos.gratis terblokir (DNS/ISP/adblock). Ganti DNS ke 1.1.1.1 atau pakai hotspot HP.';
-  } else {
-    verdict = '⚠️ Internet & domain OK, tapi semua proxy gagal — kemungkinan CORS ketat. Coba buka via localhost.';
-  }
-
-  throw new Error(errors.join(' | ') + '\n\n' + verdict);
-}
-
-/* =========================================================
-   MODEL LISTING
+   MODEL LISTING (GET — sudah terbukti jalan)
    ========================================================= */
 function extractModelIds(data){
   const pick = m => (typeof m === 'string') ? m : (m && (m.id || m.name || m.model));
@@ -566,30 +487,13 @@ function extractModelIds(data){
   return arr ? arr.map(pick).filter(Boolean) : [];
 }
 
-function applyModelList(ids, fromApi){
-  state.models = ids;
-  state.modelsFromApi = fromApi;
-  el.modelSelect.innerHTML = ids.map(id =>
-    `<option value="${escapeHtml(id)}">${escapeHtml(id)}</option>`
-  ).join('');
-  const cur = state.model;
-  if(cur && ids.includes(cur)){
-    el.modelSelect.value = cur;
-  } else if(ids.length){
-    state.model = ids[0];
-    el.modelSelect.value = ids[0];
-    LS.set('model', state.model);
-  }
-  updateModelBadge();
-}
-
 async function loadModels(){
   el.modelSelect.innerHTML = '<option value="">memuat…</option>';
   el.modelBadgeText.textContent = 'memuat model…';
   el.modelDot.classList.remove('err');
 
   try {
-    const res = await fetchSafe(BASE_URL + '/models', {
+    const res = await fetch(BASE_URL + '/models', {
       method: 'GET',
       headers: {
         'Authorization': 'Bearer ' + state.apiKey,
@@ -601,15 +505,31 @@ async function loadModels(){
     const data = await res.json();
     const ids = extractModelIds(data);
     if(!ids.length) throw new Error('format tidak dikenali');
-    applyModelList(ids, true);
-    toast('✓ ' + ids.length + ' model via ' + state.lastPath);
+    state.models = ids;
+    el.modelSelect.innerHTML = ids.map(id =>
+      `<option value="${escapeHtml(id)}">${escapeHtml(id)}</option>`
+    ).join('');
+    if(state.model && ids.includes(state.model)){
+      el.modelSelect.value = state.model;
+    } else {
+      state.model = ids[0];
+      el.modelSelect.value = ids[0];
+      LS.set('model', state.model);
+    }
+    el.modelBadgeText.textContent = state.model;
+    toast('✓ ' + ids.length + ' model dimuat');
   } catch(err){
-    console.warn('[loadModels]', err);
-    applyModelList(FALLBACK_MODELS, false);
+    state.models = FALLBACK_MODELS;
+    el.modelSelect.innerHTML = FALLBACK_MODELS.map(id =>
+      `<option value="${escapeHtml(id)}">${escapeHtml(id)}</option>`
+    ).join('');
+    if(!state.model || !FALLBACK_MODELS.includes(state.model)){
+      state.model = FALLBACK_MODELS[0];
+      el.modelSelect.value = FALLBACK_MODELS[0];
+    }
     el.modelDot.classList.add('err');
-    el.modelBadgeText.textContent = (state.model || 'pilih') + ' · fallback';
-    const firstLine = String(err.message).split('\n')[0];
-    toast('⚠ ' + firstLine.slice(0, 90), 4500);
+    el.modelBadgeText.textContent = state.model + ' · fallback';
+    toast('⚠ ' + String(err.message).slice(0, 80), 4500);
   }
 }
 
@@ -617,11 +537,10 @@ function updateModelBadge(){
   const manual = el.modelManual.value.trim();
   const active = manual || state.model || '';
   el.modelBadgeText.textContent = active || 'belum dipilih';
-  if(state.modelsFromApi) el.modelDot.classList.remove('err');
 }
 
 /* =========================================================
-   PARSER
+   PARSER RESPONS
    ========================================================= */
 function extractDelta(json){
   return json?.choices?.[0]?.delta?.content
@@ -687,67 +606,88 @@ async function readStream(res, onDelta){
 }
 
 /* =========================================================
-   STREAM CHAT
+   STREAM CHAT — Multi-strategi POST (FIX CORS content-type)
    ========================================================= */
 async function streamChat(messages, onDelta, onDone, onError){
   const streamId = state.streamSeq;
   state.controller = new AbortController();
+  const signal = state.controller.signal;
 
-  const headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer ' + state.apiKey,
-    'x-api-key': state.apiKey
-  };
+  const target = BASE_URL + '/chat/completions';
+  const baseBody = { model: state.model, messages, temperature: state.temp };
+  const authH = { 'Authorization': 'Bearer ' + state.apiKey, 'x-api-key': state.apiKey };
 
-  try {
-    const res = await fetchSafe(BASE_URL + '/chat/completions', {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({ model: state.model, messages, temperature: state.temp, stream: true }),
-      signal: state.controller.signal
-    });
-    if(!res.ok){
-      const t = await res.text().catch(()=> '');
-      throw new Error('HTTP ' + res.status + ' ' + t.slice(0, 150));
-    }
-    await readStream(res, (delta) => {
-      if(streamId === state.streamSeq) onDelta(delta);
-    });
-    if(streamId === state.streamSeq) onDone();
-    return;
-  } catch(e){
-    if(e.name === 'AbortError'){ if(streamId === state.streamSeq) onDone(); return; }
-    console.warn('stream gagal, coba non-stream:', e.message);
-  }
+  // Daftar strategi — dari paling mungkin berhasil ke fallback
+  const strategies = [
+    // 1. Direct, NO Content-Type (body jadi text/plain — safelisted, preflight tidak minta content-type)
+    { url: target, headers: authH, stream: true,  label: 'direct-noCT-stream' },
+    { url: target, headers: authH, stream: false, label: 'direct-noCT' },
+    // 2. Direct, text/plain CT (safelisted value)
+    { url: target, headers: { ...authH, 'Content-Type': 'text/plain' }, stream: true,  label: 'direct-textCT-stream' },
+    { url: target, headers: { ...authH, 'Content-Type': 'text/plain' }, stream: false, label: 'direct-textCT' },
+    // 3. Direct, application/json CT (standard — biasanya kena CORS preflight)
+    { url: target, headers: { ...authH, 'Content-Type': 'application/json' }, stream: true,  label: 'direct-json-stream' },
+    { url: target, headers: { ...authH, 'Content-Type': 'application/json' }, stream: false, label: 'direct-json' },
+    // 4. Proxy publik — corsproxy sudah terbukti down, fokus ke codetabs + allorigins + cors.workers.dev
+    { url: 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(target),
+      headers: { ...authH, 'Content-Type': 'application/json' }, stream: false, label: 'codetabs' },
+    { url: 'https://api.allorigins.win/raw?url=' + encodeURIComponent(target),
+      headers: { ...authH, 'Content-Type': 'application/json' }, stream: false, label: 'allorigins' },
+    { url: 'https://test.cors.workers.dev/?' + encodeURIComponent(target),
+      headers: { ...authH, 'Content-Type': 'application/json' }, stream: false, label: 'cors.workers.dev' }
+  ];
 
-  try {
-    const res = await fetchSafe(BASE_URL + '/chat/completions', {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({ model: state.model, messages, temperature: state.temp, stream: false }),
-      signal: state.controller.signal
-    });
-    if(!res.ok) throw new Error('HTTP ' + res.status);
-    const text = await res.text();
-    let content = '';
+  const errors = [];
+
+  for(const strat of strategies){
     try {
-      const json = JSON.parse(text);
-      content = extractFull(json);
+      const res = await fetch(strat.url, {
+        method: 'POST',
+        headers: strat.headers,
+        body: JSON.stringify({ ...baseBody, stream: strat.stream }),
+        signal
+      });
+
+      if(!res.ok){
+        const t = await res.text().catch(()=> '');
+        errors.push(`${strat.label}: HTTP ${res.status} ${t.slice(0, 80)}`);
+        continue;
+      }
+
+      state.lastPath = strat.label;
+
+      // Stream jika content-type SSE dan kita minta stream
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if(strat.stream && ct.includes('text/event-stream')){
+        await readStream(res, (delta) => {
+          if(streamId === state.streamSeq) onDelta(delta);
+        });
+      } else {
+        const text = await res.text();
+        let content = '';
+        try {
+          const json = JSON.parse(text);
+          content = extractFull(json);
+        } catch(e){
+          if(text.includes('data:')){
+            parseSSEText(text, d => { content += d; });
+          } else {
+            content = text;
+          }
+        }
+        if(content && streamId === state.streamSeq) onDelta(content);
+      }
+
+      if(streamId === state.streamSeq) onDone();
+      return;
+
     } catch(e){
-      if(text.includes('data:')){
-        let tmp = '';
-        parseSSEText(text, (d) => { tmp += d; });
-        content = tmp;
-      } else content = text;
+      if(e.name === 'AbortError'){ if(streamId === state.streamSeq) onDone(); return; }
+      errors.push(`${strat.label}: ${e.message}`);
     }
-    if(streamId === state.streamSeq){
-      if(content) onDelta(content);
-      onDone();
-    }
-  } catch(e){
-    if(e.name === 'AbortError'){ if(streamId === state.streamSeq) onDone(); return; }
-    if(streamId === state.streamSeq) onError(e);
   }
+
+  onError(new Error('Semua strategi POST gagal:\n' + errors.join('\n')));
 }
 
 /* =========================================================
@@ -764,7 +704,7 @@ function renderEmpty(){
         </svg>
       </div>
       <h2>Halo! Aku <em>Sketch AI</em></h2>
-      <p>Pilih model di kiri, lalu mulai ngobrol. Atau coba topik ini:</p>
+      <p>Pilih model di kiri, lalu mulai ngobrol.</p>
       <div class="chips">
         <button class="chip" data-prompt="Jelaskan apa itu machine learning dengan bahasa sederhana.">✎ Apa itu ML?</button>
         <button class="chip" data-prompt="Buatkan puisi pendek tentang kopi pagi.">☕ Puisi kopi</button>
@@ -787,17 +727,14 @@ function hideEmpty(){
 function addMessageEl(role, content, opts = {}){
   const row = document.createElement('div');
   row.className = 'row ' + role;
-
   const avatar = document.createElement('div');
   avatar.className = 'avatar';
   avatar.innerHTML = role === 'user'
     ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>'
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9L12 3z"/></svg>';
-
   const wrap = document.createElement('div');
   const bubble = document.createElement('div');
   bubble.className = 'bubble';
-
   if(role === 'user'){
     bubble.innerHTML = escapeHtml(content).replace(/\n/g, '<br>');
   } else if(opts.typing){
@@ -899,9 +836,10 @@ async function runAssistant(){
     },
     (err) => {
       if(mySeq !== state.streamSeq) return;
+      console.error('[runAssistant]', err);
       finish(
-        '<p><strong>⚠ Gagal:</strong> ' + escapeHtml(err.message || 'unknown') + '</p>' +
-        '<p style="font-size:14px;color:#6b6156">Klik <em>Test Koneksi</em> untuk diagnosa.</p>',
+        '<p><strong>⚠ Gagal:</strong></p><pre style="font-size:12px;background:#231f1a;color:#f0e8dc;padding:10px;border-radius:8px;overflow-x:auto;white-space:pre-wrap">' +
+        escapeHtml(err.message || 'unknown') + '</pre>',
         true
       );
     }
@@ -920,7 +858,7 @@ function setSendStop(isStop){
 function stopGeneration(){ try { state.controller?.abort(); } catch(e){} }
 
 /* =========================================================
-   DIAGNOSTIK RINGKAS
+   DIAGNOSTIK — test 9 strategi POST
    ========================================================= */
 async function runDiagnostics(){
   const log = el.diagLog;
@@ -928,52 +866,48 @@ async function runDiagnostics(){
   const lines = [];
   const add = (cls, txt) => { lines.push(`<span class="${cls}">${escapeHtml(txt)}</span>`); log.innerHTML = lines.join('\n'); };
 
-  add('info', '── 1) Internet ──');
-  const gOK = await probe('https://www.google.com/generate_204');
-  add(gOK ? 'ok' : 'err', 'google → ' + (gOK ? 'OK' : 'GAGAL'));
+  add('info', '── 1) Internet & domain ──');
+  try { await fetch('https://www.google.com/generate_204', { mode:'no-cors' }); add('ok', 'google → OK'); }
+  catch(e){ add('err', 'google → FAIL'); }
+  try { await fetch('https://bansos.gratis/', { mode:'no-cors' }); add('ok', 'bansos.gratis → OK'); }
+  catch(e){ add('err', 'bansos.gratis → FAIL'); }
 
-  add('info', '── 2) bansos.gratis ──');
-  const b1 = await probe('https://bansos.gratis/');
-  add(b1 ? 'ok' : 'err', 'halaman → ' + (b1 ? 'TERJANGKAU' : 'TIDAK'));
-  const b2 = await probe('https://bansos.gratis/v1/models');
-  add(b2 ? 'ok' : 'err', '/v1/models → ' + (b2 ? 'TERJANGKAU' : 'TIDAK'));
-
-  add('info', '── 3) Direct /models ──');
+  add('info', '── 2) GET /models ──');
   try {
     const r = await fetch('https://bansos.gratis/v1/models', {
       headers: { 'Authorization': 'Bearer ' + state.apiKey, 'x-api-key': state.apiKey }
     });
     add(r.ok ? 'ok' : 'err', 'HTTP ' + r.status);
-    add(r.ok ? 'ok' : 'err', '  ' + (await r.text()).slice(0, 140).replace(/\n/g, ' '));
-  } catch(e){
-    add('err', e.message);
-  }
-
-  add('info', '── 4) Proxy corsproxy ──');
-  try {
-    const r = await fetch('https://corsproxy.io/?url=' + encodeURIComponent('https://bansos.gratis/v1/models'), {
-      headers: { 'Authorization': 'Bearer ' + state.apiKey, 'x-api-key': state.apiKey }
-    });
-    add(r.ok ? 'ok' : 'err', 'HTTP ' + r.status);
   } catch(e){ add('err', e.message); }
 
-  add('info', '── 5) Chat test ──');
-  const model = (el.modelManual.value.trim() || el.modelSelect.value || state.model || '').trim();
-  if(!model){ add('info', 'lewati — belum ada model'); }
-  else {
+  add('info', '── 3) POST /chat/completions × strategi ──');
+  const target = 'https://bansos.gratis/v1/chat/completions';
+  const model = (el.modelManual.value.trim() || el.modelSelect.value || state.model || FALLBACK_MODELS[0]);
+  const body = JSON.stringify({ model, messages:[{role:'user', content:'hi'}], max_tokens:5, stream:false });
+  const authH = { 'Authorization': 'Bearer ' + state.apiKey, 'x-api-key': state.apiKey };
+
+  const tests = [
+    ['direct-noCT', target, authH],
+    ['direct-textCT', target, { ...authH, 'Content-Type': 'text/plain' }],
+    ['direct-json', target, { ...authH, 'Content-Type': 'application/json' }],
+    ['codetabs', 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(target), { ...authH, 'Content-Type': 'application/json' }],
+    ['allorigins', 'https://api.allorigins.win/raw?url=' + encodeURIComponent(target), { ...authH, 'Content-Type': 'application/json' }],
+    ['cors.workers.dev', 'https://test.cors.workers.dev/?' + encodeURIComponent(target), { ...authH, 'Content-Type': 'application/json' }]
+  ];
+
+  for(const [label, url, headers] of tests){
     try {
-      const r = await fetch('https://bansos.gratis/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + state.apiKey,
-          'x-api-key': state.apiKey
-        },
-        body: JSON.stringify({ model, messages:[{role:'user', content:'hi'}], max_tokens:5, stream:false })
-      });
-      add(r.ok ? 'ok' : 'err', `POST (${model}) → HTTP ${r.status}`);
-      add(r.ok ? 'ok' : 'err', '  ' + (await r.text()).slice(0, 140).replace(/\n/g, ' '));
-    } catch(e){ add('err', e.message); }
+      const r = await fetch(url, { method: 'POST', headers, body });
+      const t = await r.text().catch(()=> '');
+      if(r.ok){
+        add('ok', `${label} → HTTP ${r.status} ✅`);
+        add('ok', '  ' + t.slice(0, 100).replace(/\n/g, ' '));
+      } else {
+        add('err', `${label} → HTTP ${r.status} ${t.slice(0, 80).replace(/\n/g, ' ')}`);
+      }
+    } catch(e){
+      add('err', `${label} → ${e.message}`);
+    }
   }
 
   toast('Diagnosa selesai');
@@ -1069,7 +1003,7 @@ el.sendBtn.addEventListener('click', () => {
   el.tempRange.value = state.temp;
   el.tempVal.textContent = state.temp.toFixed(1);
   renderEmpty();
-  loadModels().catch(()=>{});
+  loadModels();
 })();
 </script>
 </body>
