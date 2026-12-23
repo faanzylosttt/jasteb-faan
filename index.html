@@ -37,9 +37,8 @@ body{
 ::-webkit-scrollbar{width:9px;height:9px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(43,38,32,.18);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
-::-webkit-scrollbar-thumb:hover{background:rgba(43,38,32,.32);background-clip:padding-box}
 
-.app{display:grid;grid-template-columns:320px 1fr;height:100dvh;width:100%;overflow:hidden}
+.app{display:grid;grid-template-columns:310px 1fr;height:100dvh;width:100%;overflow:hidden}
 .sidebar{
   position:relative;display:flex;flex-direction:column;gap:14px;
   padding:22px 18px calc(18px + env(safe-area-inset-bottom));
@@ -107,14 +106,12 @@ input[type="range"]::-webkit-slider-thumb{
   -webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;
   border:2.5px solid var(--line);box-shadow:var(--shadow-tiny);transition:transform .2s var(--ease);
 }
-input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
 .range-value{
   font-family:var(--font-mono);font-size:12px;min-width:34px;text-align:center;
   background:rgba(255,255,255,.8);border:1.5px solid rgba(43,38,32,.4);border-radius:8px;padding:2px 4px;
 }
 .sidebar-footer{margin-top:auto;font-size:12.5px;color:var(--ink-faint);text-align:center;letter-spacing:.4px;padding-top:8px}
 .sidebar-footer span{color:var(--accent);font-weight:700}
-.help-text{font-size:12.5px;color:var(--ink-soft);line-height:1.45;margin-top:6px}
 
 .main{position:relative;display:flex;flex-direction:column;height:100dvh;min-width:0;overflow:hidden}
 
@@ -128,9 +125,7 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
 .menu-btn{
   display:none;width:42px;height:42px;flex:none;place-items:center;background:var(--glass);
   border:2.5px solid var(--line);border-radius:14px;cursor:pointer;box-shadow:var(--shadow-tiny);
-  transition:transform .25s var(--ease);
 }
-.menu-btn:active{transform:scale(.92)}
 .menu-btn svg{width:20px;height:20px}
 .model-badge{
   display:flex;align-items:center;gap:9px;padding:7px 15px;background:var(--glass);
@@ -143,7 +138,6 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
   box-shadow:0 0 0 3px rgba(142,215,189,.28);animation:pulse 2.4s ease-in-out infinite;
 }
 .model-badge .dot.err{background:#ff6b6b;box-shadow:0 0 0 3px rgba(255,107,107,.28);animation:none}
-.model-badge .dot.warn{background:#ffb84d;box-shadow:0 0 0 3px rgba(255,184,77,.28);animation:none}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(142,215,189,.28)}50%{box-shadow:0 0 0 7px rgba(142,215,189,.06)}}
 .topbar-spacer{flex:1}
 .icon-btn{
@@ -151,16 +145,14 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
   border:2.5px solid var(--line);border-radius:14px;cursor:pointer;box-shadow:var(--shadow-tiny);
   transition:transform .25s var(--ease),background .25s;
 }
-.icon-btn:hover{background:#fff;transform:translateY(-1px)}
-.icon-btn:active{transform:scale(.92)}
+.icon-btn:hover{background:#fff}
 .icon-btn svg{width:19px;height:19px}
 
 .messages{
   flex:1;overflow-y:auto;overflow-x:hidden;padding:26px 20px 8px;
   scroll-behavior:smooth;display:flex;flex-direction:column;gap:18px;
 }
-.empty{margin:auto;text-align:center;max-width:620px;padding:20px;animation:fadeUp .7s var(--ease) both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.empty{margin:auto;text-align:center;max-width:620px;padding:20px}
 .empty-doodle{
   width:130px;height:130px;margin:0 auto 18px;display:grid;place-items:center;background:var(--glass);
   border:3px solid var(--line);border-radius:var(--sketch-3);box-shadow:var(--shadow-soft);
@@ -176,13 +168,12 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
   font-family:var(--font-body);font-size:14.5px;color:var(--ink);padding:9px 16px;
   background:rgba(255,255,255,.7);border:2px solid rgba(43,38,32,.7);border-radius:var(--sketch);
   cursor:pointer;box-shadow:var(--shadow-tiny);
-  transition:transform .28s var(--ease),background .28s,box-shadow .28s;white-space:nowrap;
+  transition:transform .28s var(--ease),background .28s;
 }
-.chip:hover{background:#fff;transform:translateY(-3px) rotate(-1.2deg);box-shadow:0 10px 20px -10px rgba(38,34,28,.4)}
+.chip:hover{background:#fff;transform:translateY(-3px) rotate(-1.2deg)}
 .chip:active{transform:scale(.95)}
 
-.row{display:flex;gap:12px;max-width:88%;animation:msgIn .5s var(--ease) both}
-@keyframes msgIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.row{display:flex;gap:12px;max-width:88%}
 .row.user{margin-left:auto;flex-direction:row-reverse}
 .row.ai{margin-right:auto}
 .avatar{
@@ -197,33 +188,18 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
 .bubble{
   position:relative;padding:13px 17px;border:2.5px solid var(--line);border-radius:var(--sketch);
   box-shadow:var(--shadow-tiny);font-size:16.5px;line-height:1.6;word-break:break-word;
-  overflow-wrap:anywhere;transition:box-shadow .3s var(--ease),transform .3s var(--ease);
+  overflow-wrap:anywhere;
 }
 .row.ai .bubble{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:var(--sketch-2)}
 .row.user .bubble{background:linear-gradient(135deg,#efeaff,#e3dcff);border-radius:var(--sketch)}
-.bubble:hover{box-shadow:var(--shadow-soft)}
 .bubble p{margin:0 0 10px}
 .bubble p:last-child{margin-bottom:0}
 .bubble h1,.bubble h2,.bubble h3{font-family:var(--font-hand);margin:14px 0 8px;line-height:1.25}
 .bubble h1{font-size:22px}.bubble h2{font-size:20px}.bubble h3{font-size:18px}
 .bubble ul,.bubble ol{margin:8px 0;padding-left:22px}
 .bubble li{margin:4px 0}
-.bubble a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.bubble a{color:var(--accent);text-decoration:underline}
 .bubble code{font-family:var(--font-mono);font-size:13.5px;background:rgba(43,38,32,.08);padding:2px 6px;border-radius:6px}
-.bubble hr{border:none;border-top:2px dashed rgba(43,38,32,.25);margin:14px 0}
-
-.code-block{margin:12px 0;border:2.5px solid var(--line);border-radius:16px;overflow:hidden;background:#231f1a;box-shadow:var(--shadow-tiny)}
-.code-head{
-  display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:#2f2a23;
-  border-bottom:2px solid rgba(0,0,0,.35);font-family:var(--font-mono);font-size:11.5px;
-  color:#c9bfae;letter-spacing:.6px;text-transform:uppercase;
-}
-.code-head button{
-  font-family:var(--font-hand);font-size:12.5px;color:#231f1a;background:#ffd9a8;border:1.5px solid #000;
-  border-radius:8px;padding:2px 10px;cursor:pointer;transition:transform .2s var(--ease);
-}
-.code-head button:active{transform:scale(.92)}
-.code-block pre{margin:0;padding:14px;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:#f0e8dc}
 
 .typing{display:inline-flex;gap:6px;align-items:center;padding:4px 2px}
 .typing i{width:9px;height:9px;border-radius:50%;background:var(--ink-soft);display:block;animation:bounce 1.3s infinite var(--ease)}
@@ -231,15 +207,13 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
 .typing i:nth-child(3){animation-delay:.32s}
 @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-8px);opacity:1}}
 
-.msg-actions{display:flex;gap:6px;margin-top:8px;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
-.row:hover .msg-actions,.row:focus-within .msg-actions{opacity:1;transform:none}
+.msg-actions{display:flex;gap:6px;margin-top:8px;opacity:0;transition:opacity .25s}
+.row:hover .msg-actions{opacity:1}
 .msg-actions button{
   font-family:var(--font-hand);font-size:12.5px;color:var(--ink-soft);background:rgba(255,255,255,.75);
   border:1.5px solid rgba(43,38,32,.45);border-radius:9px;padding:3px 9px;cursor:pointer;
-  transition:background .2s,color .2s,transform .2s var(--ease);
 }
-.msg-actions button:hover{background:#fff;color:var(--ink);transform:translateY(-1px)}
-.msg-actions button:active{transform:scale(.94)}
+.msg-actions button:hover{background:#fff;color:var(--ink)}
 
 .composer-wrap{
   flex:none;padding:12px 20px calc(18px + env(safe-area-inset-bottom));
@@ -249,12 +223,11 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
 .composer{
   display:flex;align-items:flex-end;gap:10px;padding:9px 10px 9px 18px;
   background:rgba(255,255,255,.78);border:2.5px solid var(--line);border-radius:32px;
-  box-shadow:var(--shadow-soft);transition:border-color .3s,box-shadow .3s,transform .3s var(--ease);
+  box-shadow:var(--shadow-soft);
 }
 .composer:focus-within{
   border-color:var(--accent);
   box-shadow:0 14px 34px -14px rgba(124,108,255,.5),0 0 0 5px rgba(124,108,255,.12);
-  transform:translateY(-1px);
 }
 #input{
   flex:1;border:none;background:transparent;resize:none;font-family:var(--font-body);
@@ -265,18 +238,16 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
   width:46px;height:46px;flex:none;display:grid;place-items:center;
   background:linear-gradient(135deg,var(--accent),#a58bff);border:2.5px solid var(--line);
   border-radius:50%;cursor:pointer;box-shadow:var(--shadow-tiny);
-  transition:transform .28s var(--ease),filter .28s;
 }
-.send-btn:hover{transform:translateY(-2px) scale(1.05);filter:brightness(1.06)}
 .send-btn:active{transform:scale(.9)}
-.send-btn:disabled{opacity:.42;cursor:not-allowed;transform:none;filter:grayscale(.5)}
+.send-btn:disabled{opacity:.42;cursor:not-allowed}
 .send-btn svg{width:20px;height:20px;color:#fff}
 .send-btn.stop{background:linear-gradient(135deg,#ff8f6b,#ff6b6b)}
-.hint{text-align:center;font-size:12.5px;color:var(--ink-faint);margin-top:9px;letter-spacing:.3px}
+.hint{text-align:center;font-size:12.5px;color:var(--ink-faint);margin-top:9px}
 
 .overlay{
-  position:fixed;inset:0;background:rgba(38,34,28,.35);backdrop-filter:blur(4px);
-  -webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s var(--ease);z-index:35;
+  position:fixed;inset:0;background:rgba(38,34,28,.35);
+  opacity:0;pointer-events:none;transition:opacity .35s var(--ease);z-index:35;
 }
 .overlay.show{opacity:1;pointer-events:auto}
 
@@ -299,7 +270,6 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
 .diag-log .ok{color:#2c8a5f;font-weight:600}
 .diag-log .err{color:#c0392b;font-weight:600}
 .diag-log .info{color:#6b6156;font-weight:600;display:block;margin-top:6px}
-.diag-log .warn{color:#b7791f;font-weight:600}
 
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
@@ -316,15 +286,6 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
   .bubble{font-size:16px}
   .empty-doodle{width:104px;height:104px}
   .empty-doodle svg{width:58px;height:58px}
-}
-@media (max-width:420px){
-  .avatar{width:34px;height:34px;font-size:14px}
-  .avatar svg{width:18px;height:18px}
-  .bubble{padding:11px 14px;font-size:15.5px}
-  .chip{font-size:13.5px;padding:8px 13px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
 }
 </style>
 </head>
@@ -396,17 +357,6 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
 
     <div class="panel">
       <h2>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        Worker Proxy (opsional)
-      </h2>
-      <div class="field">
-        <input type="text" id="workerInput" placeholder="https://xxx.workers.dev" autocomplete="off" spellcheck="false">
-      </div>
-      <div class="help-text">Isi kalau deploy Cloudflare Worker — paling andal untuk lewati CORS. Kosong = pakai proxy publik.</div>
-    </div>
-
-    <div class="panel">
-      <h2>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
         Diagnostik
       </h2>
@@ -423,7 +373,7 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
 
   <main class="main">
     <header class="topbar">
-      <button class="menu-btn" id="menuBtn" aria-label="Menu">
+      <button class="menu-btn" id="menuBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
       </button>
       <div class="model-badge">
@@ -431,7 +381,7 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
         <span id="modelBadgeText">memuat…</span>
       </div>
       <div class="topbar-spacer"></div>
-      <button class="icon-btn" id="clearBtn" title="Hapus riwayat" aria-label="Hapus riwayat">
+      <button class="icon-btn" id="clearBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
       </button>
     </header>
@@ -441,7 +391,7 @@ input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
     <div class="composer-wrap">
       <div class="composer">
         <textarea id="input" rows="1" placeholder="Tulis pesan… (Enter kirim, Shift+Enter baris baru)" autocomplete="off"></textarea>
-        <button class="send-btn" id="sendBtn" aria-label="Kirim">
+        <button class="send-btn" id="sendBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 8 6 8-16-8z"/></svg>
         </button>
       </div>
@@ -460,7 +410,6 @@ const BASE_URL = 'https://bansos.gratis/v1';
 const DEFAULT_KEY = 'sk-hXIS07OdMuQFhdkHYlzJdJhonMMQNfMoD4vihTgHDNrCy9nE';
 const DEFAULT_SYSTEM = 'Kamu adalah Sketch AI, asisten yang ramah, cerdas, dan ringkas. Jawab dengan bahasa yang sama seperti pengguna. Gunakan markdown bila membantu.';
 
-/* Model asli yang tersedia di bansos.gratis — dipakai kalau /models gagal */
 const FALLBACK_MODELS = [
   'deepseek-v4.1-flash-1017',
   'claude-fable-5.2',
@@ -481,7 +430,6 @@ const state = {
   model     : LS.get('model', ''),
   system    : LS.get('system', DEFAULT_SYSTEM),
   temp      : LS.get('temp', 0.7),
-  workerUrl : LS.get('workerUrl', ''),
   models    : [],
   modelsFromApi: false,
   messages  : [],
@@ -498,9 +446,8 @@ const el = {
   clearBtn:$('clearBtn'), modelSelect:$('modelSelect'), modelManual:$('modelManual'),
   modelBadgeText:$('modelBadgeText'), modelDot:$('modelDot'), tempRange:$('tempRange'),
   tempVal:$('tempVal'), systemPrompt:$('systemPrompt'), apiKeyInput:$('apiKeyInput'),
-  workerInput:$('workerInput'), messages:$('messages'), input:$('input'),
-  sendBtn:$('sendBtn'), toast:$('toast'), reloadModels:$('reloadModels'),
-  testBtn:$('testBtn'), diagLog:$('diagLog')
+  messages:$('messages'), input:$('input'), sendBtn:$('sendBtn'), toast:$('toast'),
+  reloadModels:$('reloadModels'), testBtn:$('testBtn'), diagLog:$('diagLog')
 };
 
 /* =========================================================
@@ -521,52 +468,31 @@ function escapeHtml(s){
    ========================================================= */
 function renderMarkdown(src){
   let text = escapeHtml(String(src));
-
-  const codeBlocks = [];
-  text = text.replace(/```(\w+)?\n?([\s\S]*?)```/g, (_, lang, code) => {
-    const id = 'CB' + codeBlocks.length;
-    codeBlocks.push({ lang: (lang||'code'), code });
-    return '\u0000' + id + '\u0000';
-  });
-
+  text = text.replace(/```(\w+)?\n?([\s\S]*?)```/g, (_, lang, code) =>
+    '<pre style="background:#231f1a;color:#f0e8dc;padding:12px;border-radius:10px;overflow-x:auto;font-size:13.5px;margin:10px 0"><code>'+escapeHtml(code)+'</code></pre>'
+  );
   text = text.replace(/^### (.*)$/gm, '<h3>$1</h3>');
   text = text.replace(/^## (.*)$/gm, '<h2>$1</h2>');
   text = text.replace(/^# (.*)$/gm, '<h1>$1</h1>');
-
   text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
   text = text.replace(/`([^`\n]+)`/g, '<code>$1</code>');
   text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  text = text.replace(/^---$/gm, '<hr>');
-
   text = text.replace(/(^|\n)((?:\s*[-*] .*(?:\n|$))+)/g, (m, pre, block) => {
     const items = block.trim().split(/\n/).map(l => l.replace(/^\s*[-*]\s+/, ''));
     return pre + '<ul>' + items.map(i => '<li>'+i+'</li>').join('') + '</ul>';
   });
-  text = text.replace(/(^|\n)((?:\s*\d+\. .*(?:\n|$))+)/g, (m, pre, block) => {
-    const items = block.trim().split(/\n/).map(l => l.replace(/^\s*\d+\.\s+/, ''));
-    return pre + '<ol>' + items.map(i => '<li>'+i+'</li>').join('') + '</ol>';
-  });
-
   const parts = text.split(/\n{2,}/).map(p => {
     p = p.trim();
     if(!p) return '';
-    if(/^<(h[1-3]|ul|ol|hr|p|div|pre)/i.test(p)) return p;
+    if(/^<(h[1-3]|ul|ol|pre|hr|p)/i.test(p)) return p;
     return '<p>' + p.replace(/\n/g, '<br>') + '</p>';
   });
-  text = parts.filter(Boolean).join('');
-
-  text = text.replace(/\u0000(CB\d+)\u0000/g, (_, id) => {
-    const b = codeBlocks[parseInt(id.slice(2))];
-    if(!b) return '';
-    return '<div class="code-block"><div class="code-head"><span>'+escapeHtml(b.lang)+'</span><button data-copy="1">Copy</button></div><pre><code>'+escapeHtml(b.code)+'</code></pre></div>';
-  });
-
-  return text;
+  return parts.filter(Boolean).join('');
 }
 
 /* =========================================================
-   PROBE — cek reachability tanpa CORS
+   PROBE
    ========================================================= */
 async function probe(url){
   try {
@@ -578,18 +504,15 @@ async function probe(url){
 }
 
 /* =========================================================
-   FETCHSAFE — multi-jalur dengan preservasi header
+   FETCHSAFE — direct + 2 proxy publik
    ========================================================= */
 async function fetchSafe(url, options = {}){
   const errors = [];
-  const originalHeaders = { ...(options.headers || {}) };
-  const method = options.method || 'GET';
-  const body = options.body;
-  const signal = options.signal;
+  const { method = 'GET', headers = {}, body, signal } = options;
 
-  /* 1) DIRECT -------------------------------------------------- */
+  // 1) direct
   try {
-    const res = await fetch(url, { method, headers: originalHeaders, body, signal });
+    const res = await fetch(url, { method, headers, body, signal });
     state.viaProxy = false;
     state.lastPath = 'direct';
     return res;
@@ -598,121 +521,60 @@ async function fetchSafe(url, options = {}){
     errors.push('direct: ' + e.message);
   }
 
-  /* 2) WORKER pribadi (kalau diisi) ---------------------------- */
-  if(state.workerUrl){
+  // 2) proxy publik (2 saja)
+  const proxies = [
+    { name:'corsproxy', build: u => 'https://corsproxy.io/?url=' + encodeURIComponent(u) },
+    { name:'codetabs',  build: u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u) }
+  ];
+
+  for(const proxy of proxies){
     try {
-      const res = await fetch(state.workerUrl + '?url=' + encodeURIComponent(url), {
-        method, headers: originalHeaders, body, signal
-      });
+      const res = await fetch(proxy.build(url), { method, headers, body, signal });
       state.viaProxy = true;
-      state.lastPath = 'worker';
+      state.lastPath = proxy.name;
       return res;
     } catch(e){
       if(e.name === 'AbortError') throw e;
-      errors.push('worker: ' + e.message);
+      errors.push(proxy.name + ': ' + e.message);
     }
   }
 
-  /* 3) PROXY PUBLIK dengan variasi header --------------------- */
-  // Variasi 1: header asli (Authorization: Bearer sk-...)
-  // Variasi 2: header asli + x-api-key ditambahkan (dua-duanya)
-  // Variasi 3: HANYA x-api-key (tanpa Authorization)
-  const variants = [{ name:'auth', headers: originalHeaders }];
-
-  const authHeader = originalHeaders['Authorization'] || originalHeaders['authorization'] || '';
-  if(authHeader){
-    const bareKey = authHeader.replace(/^Bearer\s+/i, '').trim();
-    if(bareKey){
-      // Variasi 2: tambah x-api-key
-      const withX = { ...originalHeaders, 'x-api-key': bareKey };
-      variants.push({ name:'auth+xkey', headers: withX });
-
-      // Variasi 3: hanya x-api-key
-      const onlyX = {};
-      for(const k of Object.keys(originalHeaders)){
-        if(k.toLowerCase() === 'authorization') continue;
-        onlyX[k] = originalHeaders[k];
-      }
-      onlyX['x-api-key'] = bareKey;
-      variants.push({ name:'xkey-only', headers: onlyX });
-    }
-  }
-
-  const proxies = [
-    { name:'corsproxy', build: u => 'https://corsproxy.io/?url=' + encodeURIComponent(u) },
-    { name:'codetabs',  build: u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u) },
-    { name:'allorigins',build: u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u) }
-  ];
-
-  for(const variant of variants){
-    for(const proxy of proxies){
-      try {
-        const res = await fetch(proxy.build(url), {
-          method, headers: variant.headers, body, signal
-        });
-
-        // 401/403 → cek apakah header di-strip atau key salah
-        if(res.status === 401 || res.status === 403){
-          const errBody = await res.clone().text().catch(()=> '');
-          const stripped = /MISSING|missing/i.test(errBody);
-          const invalid  = /INVALID|invalid|expired|EXPIRED/i.test(errBody);
-          const tag = stripped ? '[HDR-STRIP]' : (invalid ? '[KEY-BAD]' : '[AUTH]');
-          errors.push(`${proxy.name}/${variant.name} ${tag}: ${errBody.slice(0, 100)}`);
-          continue;
-        }
-
-        state.viaProxy = true;
-        state.lastPath = proxy.name + '/' + variant.name;
-        return res;
-
-      } catch(e){
-        if(e.name === 'AbortError') throw e;
-        errors.push(`${proxy.name}/${variant.name}: ${e.message}`);
-      }
-    }
-  }
-
-  /* 4) VERDICT ------------------------------------------------- */
-  const internetOK = await probe('https://www.google.com/generate_204');
-  const bansosOK   = await probe('https://bansos.gratis/');
-
+  // 3) verdict
+  const netOK = await probe('https://www.google.com/generate_204');
+  const bansosOK = await probe('https://bansos.gratis/');
   let verdict;
-  if(!internetOK){
-    verdict = '❌ TIDAK ADA INTERNET — cek Wi-Fi/data.';
+  if(!netOK){
+    verdict = '❌ TIDAK ADA INTERNET — browser tidak bisa akses apa pun. Cek Wi-Fi/data.';
   } else if(!bansosOK){
-    verdict = '❌ INTERNET OK tapi bansos.gratis TIDAK TERJANGKAU — kemungkinan diblokir DNS/ISP/adblock. Coba DNS 1.1.1.1 atau hotspot HP.';
+    verdict = '❌ Internet OK tapi bansos.gratis terblokir (DNS/ISP/adblock). Ganti DNS ke 1.1.1.1 atau pakai hotspot HP.';
   } else {
-    verdict = '⚠️ INTERNET & DOMAIN OK tapi semua proxy gagal — kemungkinan header auth di-strip. SOLUSI: deploy Cloudflare Worker (isi kolom Worker Proxy di sidebar).';
+    verdict = '⚠️ Internet & domain OK, tapi semua proxy gagal — kemungkinan CORS ketat. Coba buka via localhost.';
   }
 
-  throw new Error(errors.join('\n') + '\n\n' + verdict);
+  throw new Error(errors.join(' | ') + '\n\n' + verdict);
 }
 
 /* =========================================================
    MODEL LISTING
    ========================================================= */
 function extractModelIds(data){
-  const pick = m => (typeof m === 'string') ? m : (m && (m.id || m.name || m.model || m.slug));
+  const pick = m => (typeof m === 'string') ? m : (m && (m.id || m.name || m.model));
   const arr = Array.isArray(data) ? data
             : Array.isArray(data?.data) ? data.data
             : Array.isArray(data?.models) ? data.models
-            : Array.isArray(data?.result) ? data.result
             : null;
-  if(!arr) return [];
-  return arr.map(pick).filter(Boolean);
+  return arr ? arr.map(pick).filter(Boolean) : [];
 }
 
 function applyModelList(ids, fromApi){
   state.models = ids;
   state.modelsFromApi = fromApi;
-
-  const current = state.model;
   el.modelSelect.innerHTML = ids.map(id =>
     `<option value="${escapeHtml(id)}">${escapeHtml(id)}</option>`
   ).join('');
-
-  if(current && ids.includes(current)){
-    el.modelSelect.value = current;
+  const cur = state.model;
+  if(cur && ids.includes(cur)){
+    el.modelSelect.value = cur;
   } else if(ids.length){
     state.model = ids[0];
     el.modelSelect.value = ids[0];
@@ -724,53 +586,30 @@ function applyModelList(ids, fromApi){
 async function loadModels(){
   el.modelSelect.innerHTML = '<option value="">memuat…</option>';
   el.modelBadgeText.textContent = 'memuat model…';
-  el.modelDot.classList.remove('err','warn');
+  el.modelDot.classList.remove('err');
 
-  const ctrl = new AbortController();
-  const timeout = setTimeout(() => ctrl.abort(), 12000);
-
-  let apiError = null;
   try {
     const res = await fetchSafe(BASE_URL + '/models', {
       method: 'GET',
       headers: {
         'Authorization': 'Bearer ' + state.apiKey,
+        'x-api-key': state.apiKey,
         'Accept': 'application/json'
-      },
-      signal: ctrl.signal
+      }
     });
-    clearTimeout(timeout);
-
-    if(!res.ok){
-      const t = await res.text().catch(()=> '');
-      apiError = 'HTTP ' + res.status + (t ? ' — ' + t.slice(0, 100) : '');
-      throw new Error(apiError);
-    }
-
-    let data;
-    try { data = await res.json(); }
-    catch(e){ apiError = 'Respons bukan JSON'; throw new Error(apiError); }
-
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
     const ids = extractModelIds(data);
-    if(!ids.length){ apiError = 'Format tidak dikenali'; throw new Error(apiError); }
-
+    if(!ids.length) throw new Error('format tidak dikenali');
     applyModelList(ids, true);
-    el.modelDot.classList.remove('err');
-    el.modelDot.classList.add('warn');
-    toast('✓ ' + ids.length + ' model dimuat via ' + state.lastPath);
-
+    toast('✓ ' + ids.length + ' model via ' + state.lastPath);
   } catch(err){
-    clearTimeout(timeout);
     console.warn('[loadModels]', err);
-
     applyModelList(FALLBACK_MODELS, false);
-    el.modelDot.classList.remove('warn');
     el.modelDot.classList.add('err');
-    el.modelBadgeText.textContent = (state.model || 'pilih model') + ' · fallback';
-
-    const reason = apiError || err.message || 'tidak diketahui';
-    const firstLine = String(reason).split('\n')[0];
-    toast('⚠ Daftar model gagal (' + firstLine.slice(0, 90) + '). Pakai fallback bansos.', 5000);
+    el.modelBadgeText.textContent = (state.model || 'pilih') + ' · fallback';
+    const firstLine = String(err.message).split('\n')[0];
+    toast('⚠ ' + firstLine.slice(0, 90), 4500);
   }
 }
 
@@ -778,13 +617,11 @@ function updateModelBadge(){
   const manual = el.modelManual.value.trim();
   const active = manual || state.model || '';
   el.modelBadgeText.textContent = active || 'belum dipilih';
-  if(state.modelsFromApi){
-    el.modelDot.classList.remove('err');
-  }
+  if(state.modelsFromApi) el.modelDot.classList.remove('err');
 }
 
 /* =========================================================
-   PARSER RESPONS
+   PARSER
    ========================================================= */
 function extractDelta(json){
   return json?.choices?.[0]?.delta?.content
@@ -800,7 +637,6 @@ function extractFull(json){
       ?? json?.content
       ?? '';
 }
-
 function parseSSEText(text, onDelta){
   for(const raw of text.split('\n')){
     const line = raw.trim();
@@ -814,37 +650,26 @@ function parseSSEText(text, onDelta){
     } catch(e){}
   }
 }
-
 async function readStream(res, onDelta){
   const ct = (res.headers.get('content-type') || '').toLowerCase();
-  const isSSE = ct.includes('text/event-stream');
-
-  if(!isSSE){
+  if(!ct.includes('text/event-stream')){
     const text = await res.text();
     if(!text.trim()) return;
-    if(text.includes('data:')){
-      parseSSEText(text, onDelta);
-      return;
-    }
+    if(text.includes('data:')){ parseSSEText(text, onDelta); return; }
     try {
       const json = JSON.parse(text);
       const full = extractFull(json);
       if(full) onDelta(full);
-    } catch(e){
-      onDelta(text);
-    }
+    } catch(e){ onDelta(text); }
     return;
   }
-
   const reader = res.body.getReader();
   const dec = new TextDecoder('utf-8');
   let buffer = '';
-
   while(true){
     const { value, done } = await reader.read();
     if(done) break;
     buffer += dec.decode(value, { stream: true });
-
     let nl;
     while((nl = buffer.indexOf('\n')) !== -1){
       const line = buffer.slice(0, nl).trim();
@@ -859,81 +684,50 @@ async function readStream(res, onDelta){
       } catch(e){}
     }
   }
-
-  const tail = buffer.trim();
-  if(tail && tail.startsWith('data:')){
-    const payload = tail.slice(5).trim();
-    if(payload && payload !== '[DONE]'){
-      try {
-        const json = JSON.parse(payload);
-        const delta = extractDelta(json);
-        if(delta) onDelta(delta);
-      } catch(e){}
-    }
-  }
 }
 
 /* =========================================================
-   CHAT STREAMING + FALLBACK
+   STREAM CHAT
    ========================================================= */
 async function streamChat(messages, onDelta, onDone, onError){
   const streamId = state.streamSeq;
   state.controller = new AbortController();
 
+  const headers = {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ' + state.apiKey,
+    'x-api-key': state.apiKey
+  };
+
   try {
     const res = await fetchSafe(BASE_URL + '/chat/completions', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + state.apiKey
-      },
-      body: JSON.stringify({
-        model: state.model,
-        messages,
-        temperature: state.temp,
-        stream: true
-      }),
+      headers,
+      body: JSON.stringify({ model: state.model, messages, temperature: state.temp, stream: true }),
       signal: state.controller.signal
     });
-
     if(!res.ok){
       const t = await res.text().catch(()=> '');
-      throw new Error('HTTP ' + res.status + (t ? ' — ' + t.slice(0, 200) : ''));
+      throw new Error('HTTP ' + res.status + ' ' + t.slice(0, 150));
     }
-
     await readStream(res, (delta) => {
-      if(streamId !== state.streamSeq) return;
-      onDelta(delta);
+      if(streamId === state.streamSeq) onDelta(delta);
     });
     if(streamId === state.streamSeq) onDone();
     return;
-
   } catch(e){
     if(e.name === 'AbortError'){ if(streamId === state.streamSeq) onDone(); return; }
-    console.warn('[streamChat] streaming gagal, coba non-streaming:', e.message);
+    console.warn('stream gagal, coba non-stream:', e.message);
   }
 
   try {
     const res = await fetchSafe(BASE_URL + '/chat/completions', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + state.apiKey
-      },
-      body: JSON.stringify({
-        model: state.model,
-        messages,
-        temperature: state.temp,
-        stream: false
-      }),
+      headers,
+      body: JSON.stringify({ model: state.model, messages, temperature: state.temp, stream: false }),
       signal: state.controller.signal
     });
-
-    if(!res.ok){
-      const t = await res.text().catch(()=> '');
-      throw new Error('HTTP ' + res.status + (t ? ' — ' + t.slice(0, 200) : ''));
-    }
-
+    if(!res.ok) throw new Error('HTTP ' + res.status);
     const text = await res.text();
     let content = '';
     try {
@@ -944,11 +738,8 @@ async function streamChat(messages, onDelta, onDone, onError){
         let tmp = '';
         parseSSEText(text, (d) => { tmp += d; });
         content = tmp;
-      } else {
-        content = text;
-      }
+      } else content = text;
     }
-
     if(streamId === state.streamSeq){
       if(content) onDelta(content);
       onDone();
@@ -970,11 +761,10 @@ function renderEmpty(){
           <path d="M32 8l5 12 13 5-13 5-5 12-5-12-13-5 13-5 5-12z"/>
           <circle cx="14" cy="48" r="3"/>
           <circle cx="50" cy="46" r="2.5"/>
-          <path d="M8 34c4-4 8-4 12 0"/>
         </svg>
       </div>
       <h2>Halo! Aku <em>Sketch AI</em></h2>
-      <p>Pilih model di kiri, lalu mulai ngobrol. Atau coba salah satu topik ini:</p>
+      <p>Pilih model di kiri, lalu mulai ngobrol. Atau coba topik ini:</p>
       <div class="chips">
         <button class="chip" data-prompt="Jelaskan apa itu machine learning dengan bahasa sederhana.">✎ Apa itu ML?</button>
         <button class="chip" data-prompt="Buatkan puisi pendek tentang kopi pagi.">☕ Puisi kopi</button>
@@ -990,12 +780,10 @@ function renderEmpty(){
     });
   });
 }
-
 function hideEmpty(){
-  const empty = el.messages.querySelector('.empty');
-  if(empty) empty.remove();
+  const e = el.messages.querySelector('.empty');
+  if(e) e.remove();
 }
-
 function addMessageEl(role, content, opts = {}){
   const row = document.createElement('div');
   row.className = 'row ' + role;
@@ -1003,10 +791,10 @@ function addMessageEl(role, content, opts = {}){
   const avatar = document.createElement('div');
   avatar.className = 'avatar';
   avatar.innerHTML = role === 'user'
-    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>'
-    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9L12 3z"/></svg>';
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9L12 3z"/></svg>';
 
-  const bubbleWrap = document.createElement('div');
+  const wrap = document.createElement('div');
   const bubble = document.createElement('div');
   bubble.className = 'bubble';
 
@@ -1017,60 +805,41 @@ function addMessageEl(role, content, opts = {}){
   } else {
     bubble.innerHTML = renderMarkdown(content);
   }
-
-  bubbleWrap.appendChild(bubble);
-  bubble.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-copy]');
-    if(!btn) return;
-    const pre = btn.closest('.code-block')?.querySelector('pre code');
-    if(pre) navigator.clipboard.writeText(pre.textContent).then(() => toast('Kode tersalin ✓'));
-  });
-
+  wrap.appendChild(bubble);
   row.appendChild(avatar);
-  row.appendChild(bubbleWrap);
+  row.appendChild(wrap);
   el.messages.appendChild(row);
   el.messages.scrollTop = el.messages.scrollHeight;
-  return { row, bubble, bubbleWrap };
+  return { row, bubble, bubbleWrap: wrap };
 }
-
-function attachActions(bubbleWrap, content, regenFn){
+function attachActions(wrap, content, regenFn){
   const actions = document.createElement('div');
   actions.className = 'msg-actions';
   actions.innerHTML = `<button data-act="copy">Salin</button><button data-act="regen">Ulangi</button>`;
   actions.addEventListener('click', (e) => {
     const act = e.target.dataset.act;
-    if(act === 'copy'){
-      navigator.clipboard.writeText(content).then(() => toast('Tersalin ✓'));
-    } else if(act === 'regen'){
-      regenFn();
-    }
+    if(act === 'copy') navigator.clipboard.writeText(content).then(() => toast('Tersalin ✓'));
+    else if(act === 'regen') regenFn();
   });
-  bubbleWrap.appendChild(actions);
+  wrap.appendChild(actions);
 }
 
 /* =========================================================
-   KIRIM
+   SEND
    ========================================================= */
 async function sendMessage(){
   if(state.busy) return;
   const text = el.input.value.trim();
   if(!text) return;
-
   const activeModel = (el.modelManual.value.trim() || el.modelSelect.value || state.model || '').trim();
-  if(!activeModel){
-    toast('Pilih model dulu di sidebar');
-    openSidebar();
-    return;
-  }
+  if(!activeModel){ toast('Pilih model di sidebar'); openSidebar(); return; }
   state.model = activeModel;
 
   el.input.value = '';
   autoResize();
   hideEmpty();
-
   state.messages.push({ role: 'user', content: text });
   addMessageEl('user', text);
-
   await runAssistant();
 }
 
@@ -1082,10 +851,7 @@ async function regenerate(){
     const rows = el.messages.querySelectorAll('.row.ai');
     if(rows.length) rows[rows.length - 1].remove();
   }
-  if(!state.messages.some(m => m.role === 'user')){
-    toast('Belum ada pesan untuk diulang');
-    return;
-  }
+  if(!state.messages.some(m => m.role === 'user')){ toast('Belum ada pesan'); return; }
   await runAssistant();
 }
 
@@ -1093,9 +859,7 @@ async function runAssistant(){
   state.busy = true;
   state.streamSeq++;
   const mySeq = state.streamSeq;
-
   setSendStop(true);
-
   const { bubble, bubbleWrap } = addMessageEl('ai', '', { typing: true });
 
   const apiMessages = [];
@@ -1103,21 +867,16 @@ async function runAssistant(){
   for(const m of state.messages) apiMessages.push({ role: m.role, content: m.content });
 
   let full = '';
-  let firstChunk = true;
+  let first = true;
 
-  const finish = (finalText, isError = false) => {
+  const finish = (finalHtml, isError = false) => {
     if(mySeq !== state.streamSeq) return;
-
     bubbleWrap.innerHTML = '';
     const fb = document.createElement('div');
     fb.className = 'bubble';
-    fb.innerHTML = finalText;
+    fb.innerHTML = finalHtml;
     bubbleWrap.appendChild(fb);
-
-    if(!isError){
-      attachActions(bubbleWrap, full, regenerate);
-    }
-
+    if(!isError) attachActions(bubbleWrap, full, regenerate);
     state.busy = false;
     setSendStop(false);
     el.messages.scrollTop = el.messages.scrollHeight;
@@ -1127,26 +886,22 @@ async function runAssistant(){
     apiMessages,
     (delta) => {
       if(mySeq !== state.streamSeq) return;
-      if(firstChunk){ bubble.innerHTML = ''; firstChunk = false; }
+      if(first){ bubble.innerHTML = ''; first = false; }
       full += delta;
       bubble.innerHTML = renderMarkdown(full);
       el.messages.scrollTop = el.messages.scrollHeight;
     },
     () => {
       if(mySeq !== state.streamSeq) return;
-      if(!full){
-        finish('<p><em>(tidak ada respons dari server)</em></p>', true);
-        return;
-      }
+      if(!full){ finish('<p><em>(tidak ada respons)</em></p>', true); return; }
       state.messages.push({ role: 'assistant', content: full });
-      finish(renderMarkdown(full), false);
+      finish(renderMarkdown(full));
     },
     (err) => {
       if(mySeq !== state.streamSeq) return;
-      console.error('[runAssistant]', err);
       finish(
-        '<p><strong>⚠ Gagal:</strong> ' + escapeHtml(err.message || 'unknown error') + '</p>' +
-        '<p style="font-size:14px;color:#6b6156">Klik <em>Test Koneksi</em> di sidebar untuk diagnosa. Kalau semua proxy gagal, isi kolom <em>Worker Proxy</em> dengan URL Cloudflare Worker.</p>',
+        '<p><strong>⚠ Gagal:</strong> ' + escapeHtml(err.message || 'unknown') + '</p>' +
+        '<p style="font-size:14px;color:#6b6156">Klik <em>Test Koneksi</em> untuk diagnosa.</p>',
         true
       );
     }
@@ -1156,132 +911,76 @@ async function runAssistant(){
 function setSendStop(isStop){
   if(isStop){
     el.sendBtn.classList.add('stop');
-    el.sendBtn.disabled = false;
     el.sendBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
   } else {
     el.sendBtn.classList.remove('stop');
-    el.sendBtn.disabled = false;
     el.sendBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 8 6 8-16-8z"/></svg>';
   }
 }
-
-function stopGeneration(){
-  if(state.controller){
-    try { state.controller.abort(); } catch(e){}
-  }
-}
+function stopGeneration(){ try { state.controller?.abort(); } catch(e){} }
 
 /* =========================================================
-   DIAGNOSTIK
+   DIAGNOSTIK RINGKAS
    ========================================================= */
 async function runDiagnostics(){
   const log = el.diagLog;
   log.classList.add('show');
-  log.innerHTML = '<div class="info">Menjalankan diagnosa…</div>';
-
   const lines = [];
-  const add = (cls, txt) => {
-    lines.push(`<span class="${cls}">${escapeHtml(txt)}</span>`);
-    log.innerHTML = lines.join('\n');
-  };
+  const add = (cls, txt) => { lines.push(`<span class="${cls}">${escapeHtml(txt)}</span>`); log.innerHTML = lines.join('\n'); };
 
-  /* 1) INTERNET */
-  add('info', '── 1) Koneksi internet ──');
+  add('info', '── 1) Internet ──');
   const gOK = await probe('https://www.google.com/generate_204');
-  add(gOK ? 'ok' : 'err', 'google generate_204 → ' + (gOK ? 'OK' : 'GAGAL'));
+  add(gOK ? 'ok' : 'err', 'google → ' + (gOK ? 'OK' : 'GAGAL'));
 
-  /* 2) REACHABILITY */
-  add('info', '── 2) Reachability bansos.gratis ──');
+  add('info', '── 2) bansos.gratis ──');
   const b1 = await probe('https://bansos.gratis/');
-  add(b1 ? 'ok' : 'err', 'halaman depan → ' + (b1 ? 'TERJANGKAU' : 'TIDAK TERJANGKAU'));
+  add(b1 ? 'ok' : 'err', 'halaman → ' + (b1 ? 'TERJANGKAU' : 'TIDAK'));
   const b2 = await probe('https://bansos.gratis/v1/models');
-  add(b2 ? 'ok' : 'err', '/v1/models → ' + (b2 ? 'TERJANGKAU' : 'TIDAK TERJANGKAU'));
+  add(b2 ? 'ok' : 'err', '/v1/models → ' + (b2 ? 'TERJANGKAU' : 'TIDAK'));
 
-  /* 3) DIRECT */
-  add('info', '── 3) Direct fetch (dengan Authorization) ──');
+  add('info', '── 3) Direct /models ──');
   try {
     const r = await fetch('https://bansos.gratis/v1/models', {
-      headers: { 'Authorization': 'Bearer ' + state.apiKey }
+      headers: { 'Authorization': 'Bearer ' + state.apiKey, 'x-api-key': state.apiKey }
     });
-    add(r.ok ? 'ok' : 'err', `/models → HTTP ${r.status} ${r.statusText}`);
-    const t = await r.text();
-    add(r.ok ? 'ok' : 'err', '  ' + t.slice(0, 140).replace(/\n/g, ' '));
+    add(r.ok ? 'ok' : 'err', 'HTTP ' + r.status);
+    add(r.ok ? 'ok' : 'err', '  ' + (await r.text()).slice(0, 140).replace(/\n/g, ' '));
   } catch(e){
-    add('err', '/models → ' + e.message + ' (CORS / blocked)');
+    add('err', e.message);
   }
 
-  /* 4) WORKER (kalau ada) */
-  if(state.workerUrl){
-    add('info', '── 4) Worker pribadi ──');
-    try {
-      const r = await fetch(state.workerUrl + '?url=' + encodeURIComponent('https://bansos.gratis/v1/models'), {
-        headers: { 'Authorization': 'Bearer ' + state.apiKey }
-      });
-      add(r.ok ? 'ok' : 'err', `worker → HTTP ${r.status}`);
-    } catch(e){
-      add('err', 'worker → ' + e.message);
-    }
-  }
+  add('info', '── 4) Proxy corsproxy ──');
+  try {
+    const r = await fetch('https://corsproxy.io/?url=' + encodeURIComponent('https://bansos.gratis/v1/models'), {
+      headers: { 'Authorization': 'Bearer ' + state.apiKey, 'x-api-key': state.apiKey }
+    });
+    add(r.ok ? 'ok' : 'err', 'HTTP ' + r.status);
+  } catch(e){ add('err', e.message); }
 
-  /* 5) PROXY PUBLIK dengan 3 variasi */
-  add('info', '── 5) Proxy publik × 3 variasi header ──');
-  const bareKey = state.apiKey;
-  const h1 = { 'Authorization': 'Bearer ' + bareKey };
-  const h2 = { 'Authorization': 'Bearer ' + bareKey, 'x-api-key': bareKey };
-  const h3 = { 'x-api-key': bareKey };
-  const variantList = [
-    ['auth', h1],
-    ['auth+xkey', h2],
-    ['xkey-only', h3]
-  ];
-  const proxyList = [
-    ['corsproxy', 'https://corsproxy.io/?url=' + encodeURIComponent('https://bansos.gratis/v1/models')],
-    ['codetabs',  'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent('https://bansos.gratis/v1/models')],
-    ['allorigins','https://api.allorigins.win/raw?url=' + encodeURIComponent('https://bansos.gratis/v1/models')]
-  ];
-
-  for(const [vname, headers] of variantList){
-    for(const [pname, url] of proxyList){
-      try {
-        const r = await fetch(url, { headers });
-        let tag = r.status >= 200 && r.status < 300 ? 'ok' : 'err';
-        let note = `HTTP ${r.status}`;
-        if(r.status === 401 || r.status === 403){
-          const body = await r.clone().text().catch(()=> '');
-          if(/MISSING|missing/i.test(body)) note += ' [HDR-STRIP]';
-          else if(/INVALID|invalid/i.test(body)) note += ' [KEY-BAD]';
-        }
-        add(tag, `${pname}/${vname} → ${note}`);
-      } catch(e){
-        add('err', `${pname}/${vname} → ${e.message}`);
-      }
-    }
-  }
-
-  /* 6) CHAT TEST */
-  add('info', '── 6) Chat completion (non-stream) ──');
+  add('info', '── 5) Chat test ──');
   const model = (el.modelManual.value.trim() || el.modelSelect.value || state.model || '').trim();
-  if(!model){
-    add('info', 'lewati — belum ada model dipilih');
-  } else {
+  if(!model){ add('info', 'lewati — belum ada model'); }
+  else {
     try {
       const r = await fetch('https://bansos.gratis/v1/chat/completions', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + state.apiKey },
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + state.apiKey,
+          'x-api-key': state.apiKey
+        },
         body: JSON.stringify({ model, messages:[{role:'user', content:'hi'}], max_tokens:5, stream:false })
       });
       add(r.ok ? 'ok' : 'err', `POST (${model}) → HTTP ${r.status}`);
       add(r.ok ? 'ok' : 'err', '  ' + (await r.text()).slice(0, 140).replace(/\n/g, ' '));
-    } catch(e){
-      add('err', 'POST → ' + e.message);
-    }
+    } catch(e){ add('err', e.message); }
   }
 
-  toast('Diagnosa selesai — lihat panel Diagnostik');
+  toast('Diagnosa selesai');
 }
 
 /* =========================================================
-   UI HELPERS
+   UI
    ========================================================= */
 function autoResize(){
   el.input.style.height = 'auto';
@@ -1304,18 +1003,16 @@ el.newChat.addEventListener('click', () => {
   setSendStop(false);
   renderEmpty();
   closeSidebar();
-  toast('Obrolan baru dimulai');
 });
 
 el.clearBtn.addEventListener('click', () => {
-  if(!state.messages.length){ toast('Riwayat sudah kosong'); return; }
+  if(!state.messages.length){ toast('Sudah kosong'); return; }
   stopGeneration();
   state.streamSeq++;
   state.messages = [];
   state.busy = false;
   setSendStop(false);
   renderEmpty();
-  toast('Riwayat dihapus');
 });
 
 el.modelSelect.addEventListener('change', () => {
@@ -1323,15 +1020,11 @@ el.modelSelect.addEventListener('change', () => {
   el.modelManual.value = '';
   LS.set('model', state.model);
   updateModelBadge();
-  if(state.model) toast('Model: ' + state.model);
 });
 
 el.modelManual.addEventListener('input', () => {
   const v = el.modelManual.value.trim();
-  if(v){
-    state.model = v;
-    LS.set('model', v);
-  }
+  if(v){ state.model = v; LS.set('model', v); }
   updateModelBadge();
 });
 
@@ -1351,20 +1044,14 @@ el.apiKeyInput.addEventListener('input', () => {
   LS.set('apiKey', state.apiKey);
 });
 
-el.workerInput.addEventListener('input', () => {
-  state.workerUrl = el.workerInput.value.trim();
-  LS.set('workerUrl', state.workerUrl);
-});
-
-el.reloadModels.addEventListener('click', () => { loadModels(); });
+el.reloadModels.addEventListener('click', loadModels);
 el.testBtn.addEventListener('click', runDiagnostics);
 
 el.input.addEventListener('input', autoResize);
 el.input.addEventListener('keydown', (e) => {
   if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){
     e.preventDefault();
-    if(state.busy) return;
-    sendMessage();
+    if(!state.busy) sendMessage();
   }
 });
 
@@ -1378,12 +1065,11 @@ el.sendBtn.addEventListener('click', () => {
    ========================================================= */
 (function init(){
   el.apiKeyInput.value = state.apiKey;
-  el.workerInput.value = state.workerUrl;
   el.systemPrompt.value = state.system;
   el.tempRange.value = state.temp;
   el.tempVal.textContent = state.temp.toFixed(1);
   renderEmpty();
-  loadModels().catch(err => console.warn('init loadModels:', err));
+  loadModels().catch(()=>{});
 })();
 </script>
 </body>
